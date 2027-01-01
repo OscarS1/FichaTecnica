@@ -33,7 +33,7 @@ textarea{resize:none;overflow:hidden;line-height:1.45;min-height:58px}
 .btn-mas,.btn-menos{width:28px;height:28px;border:1px solid #000;background:#fff;color:#000;font-size:18px;font-weight:bold;line-height:1;border-radius:5px;cursor:pointer;padding:0}
 .btn-mas:hover,.btn-menos:hover{background:#000;color:#fff}
 .grid4{display:grid;grid-template-columns:150px 130px 130px 150px;gap:8px 14px}
-.botones-final{display:flex;gap:12px;justify-content:center;margin:18px auto 4px}
+.botones-final{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px auto 4px}
 .btn{border:1px solid #000;background:#000;color:#fff;padding:11px 34px;font-size:14px;font-weight:bold;border-radius:5px;cursor:pointer}
 .btn-nuevo{background:#fff;color:#000}
 .btn-nuevo:hover{background:#000;color:#fff}
@@ -51,25 +51,44 @@ textarea{resize:none;overflow:hidden;line-height:1.45;min-height:58px}
 .firma .detalle{font-size:11px;color:#666;margin-top:1px;text-align:center;white-space:normal}
 .firma .contacto{display:flex;justify-content:center;align-items:center;gap:4px;text-align:center}
 .firma .contacto input{width:auto;min-width:0;text-align:left;flex:none;margin:0;padding:2px 0}
-body.pdf{margin:0 auto;padding:0;max-width:none}
-body.pdf #informe{width:740px;margin:0 auto}
-body.pdf button,body.pdf .lista{display:none!important}
-body.pdf input,body.pdf textarea{border:0;border-bottom:1px solid #ccc}
-body.pdf .firma input{border:0}
-body.pdf .bloque{border:0;border-bottom:1px solid #ddd;border-radius:0}
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ body{padding:12px 14px}
+ .fila label{flex:1 1 45%}
+ .check{grid-template-columns:1fr 1fr}
+ .doble{grid-template-columns:1fr}
+ .firma .tarjeta{width:100%}
+ .botones-final .btn{flex:1 1 45%;padding:11px 10px}
+}
+@media(max-width:480px){
+ .fila label{flex:1 1 100%}
+ .grid4{grid-template-columns:1fr 1fr}
+ .check{grid-template-columns:1fr}
+ .check-compacto{grid-template-columns:1fr 1fr}
+ h1{font-size:18px}
+}
+.pdf-clon{width:740px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding-bottom:24px}
+.pdf-clon button,.pdf-clon .lista{display:none!important}
+.pdf-clon input,.pdf-clon textarea{border:0;border-bottom:1px solid #ccc}
+.pdf-clon .firma input{border:0}
+.pdf-clon .bloque{border:0;border-bottom:1px solid #ddd;border-radius:0}
+.pdf-clon .grid4{grid-template-columns:150px 130px 130px 150px}
+.pdf-clon .check{grid-template-columns:repeat(3,1fr)}
+.pdf-clon .check-compacto{grid-template-columns:repeat(2,1fr)}
+.pdf-clon .doble{grid-template-columns:1fr 1fr}
+.pdf-clon .fila label{flex:none}
+.pdf-clon .firma .tarjeta{width:340px}
 </style>
 </head>
 <body>
 <div id="informe">
 <h1>HOJA DE VIDA DEL EQUIPO</h1>
 <p class="sub">Informe técnico de revisión y mantenimiento</p>
-
 <h2>Datos del servicio</h2>
 <div class="fila">
 <label class="w-fecha">Fecha <input type="date" id="fecha"></label>
 <label class="w-cliente">Cliente <input id="cliente" placeholder="Nombre del cliente"></label>
 </div>
-
 <h2>Datos del equipo</h2>
 <div class="fila">
 <label class="w-tipo">Tipo de equipo <input id="tipo" class="auto" data-fuente="tipo" placeholder="Escribe o selecciona" oninput="actualizar()"></label>
@@ -89,23 +108,16 @@ body.pdf .bloque{border:0;border-bottom:1px solid #ddd;border-radius:0}
 <label class="w-marca">Conexión <input id="conexion" class="auto" data-fuente="conexion" placeholder="Escribe o selecciona" oninput="actualizar()"></label>
 </div>
 </div>
-
 <div class="doble">
 <div id="seccionComponentes">
 <h2>Componentes y accesorios</h2>
-<div class="check check-compacto" style="grid-template-columns:1fr" id="opcionesComponentes">
+<div class="check check-compacto" style="grid-template-columns:1fr">
 <label><input type="checkbox" id="chkCompleto" onchange="cambiarComponentes('completo')"> Equipo completo</label>
 <label><input type="checkbox" id="chkFaltan" onchange="cambiarComponentes('faltan')"> Le faltan componentes</label>
 <label><input type="checkbox" id="chkExtras" onchange="cambiarComponentes('extras')"> Trae extras</label>
 </div>
-<div id="bloqueFaltantes" style="display:none">
-<div class="subtitulo">Componentes que le faltan:</div>
-<div class="check check-compacto" id="faltantes"></div>
-</div>
-<div id="bloqueExtras" style="display:none">
-<div class="subtitulo">Extras que trae:</div>
-<div class="check check-compacto" id="extras"></div>
-</div>
+<div id="bloqueFaltantes" style="display:none"><div class="subtitulo">Componentes que le faltan:</div><div class="check check-compacto" id="faltantes"></div></div>
+<div id="bloqueExtras" style="display:none"><div class="subtitulo">Extras que trae:</div><div class="check check-compacto" id="extras"></div></div>
 <label class="otros" id="lblOtroAccesorio">Otro <input id="otroAccesorio" placeholder="Describe el otro componente o extra"></label>
 </div>
 <div>
@@ -114,33 +126,22 @@ body.pdf .bloque{border:0;border-bottom:1px solid #ddd;border-radius:0}
 <label class="otros" id="lblOtroEstado">Otro estado físico <input id="otroEstado" placeholder="Describe el otro estado físico"></label>
 </div>
 </div>
-
-<h2>Memoria RAM</h2>
-<div id="rams"></div>
-
-<h2>Discos de almacenamiento</h2>
-<div id="discos"></div>
-
+<div id="seccionRAM"><h2>Memoria RAM</h2><div id="rams"></div></div>
+<div id="seccionDiscos"><h2>Discos de almacenamiento</h2><div id="discos"></div></div>
 <h2>Falla o inconveniente reportado</h2>
 <div class="check" id="fallas"></div>
 <label class="otros" id="lblOtraFalla">Otra falla <input id="otraFalla" placeholder="Describe la otra falla" oninput="actualizar()"></label>
-
 <h2>Solución aplicada</h2>
 <div class="check" id="soluciones"></div>
 <label class="otros" id="lblOtraSolucion">Otra solución <input id="otraSolucion" placeholder="Describe la otra solución" oninput="actualizar()"></label>
-
-<label style="margin-top:12px">Descripción del trabajo realizado
-<textarea id="descSolucion" oninput="crecer(this)"></textarea></label>
-
+<label style="margin-top:12px">Descripción del trabajo realizado<textarea id="descSolucion" oninput="crecer(this)"></textarea></label>
 <h2>Recomendaciones</h2>
 <textarea id="recomendaciones" oninput="crecer(this)"></textarea>
-
 <h2>Entrega</h2>
 <div class="fila">
 <label style="width:250px">Estado final <input id="estado" class="auto" data-fuente="estado" placeholder="Escribe o selecciona"></label>
 <label style="width:170px">Garantía <input id="garantia"></label>
 </div>
-
 <div class="terminos">
 <h3>Términos y condiciones</h3>
 <ol>
@@ -154,85 +155,38 @@ body.pdf .bloque{border:0;border-bottom:1px solid #ddd;border-radius:0}
 <li>El diagnóstico puede tener costo si el cliente no autoriza la reparación, según lo acordado previamente.</li>
 </ol>
 </div>
-
-<div class="firma">
-<div class="tarjeta">
+<div class="firma"><div class="tarjeta">
 <input class="nombre" id="nombreTecnico" placeholder="Nombre del técnico">
 <div class="cargo">Técnico en mantenimiento de equipos de cómputo</div>
 <div class="detalle">Técnico responsable del servicio</div>
 <div class="detalle contacto"><span id="lblContacto" style="display:none">Contacto:</span><input class="detalle" id="telTecnico" size="18" placeholder="Número de contacto" oninput="document.getElementById('lblContacto').style.display=this.value.trim()?'inline':'none';this.size=this.value.trim()?this.value.trim().length:18"></div>
+</div></div>
 </div>
-</div>
-</div>
-
 <div class="botones-final">
 <button class="btn btn-nuevo" onclick="nuevoServicio()">Nuevo servicio</button>
 <button class="btn" onclick="generarPDF()">Descargar PDF</button>
 </div>
-
 <script>
-const NA="N/A";
-const faltantesPorTipo={
-"Portátil":["Batería","Cargador","Disco de almacenamiento","Memoria RAM","Otros"],
-"PC de escritorio":["Cable de poder","Disco de almacenamiento","Memoria RAM","Monitor","Mouse","Teclado","Otros"],
-"Todo en uno":["Cable de poder","Disco de almacenamiento","Memoria RAM","Mouse","Teclado","Otros"],
-"Servidor":["Cable de poder","Discos duros","Memoria RAM","Otros"],
-"Impresora":["Bandeja de papel","Cable de poder","Cable USB","Cartucho / tóner","Otros"]
-};
-const extrasPorTipo={
-"Portátil":["Base refrigerante","Cargador","Estuche / bolso","Mouse","Teclado externo","Otros"],
-"PC de escritorio":["Cable HDMI / VGA","Monitor","Mouse","Parlantes","Teclado","UPS / regulador","Otros"],
-"Todo en uno":["Mouse","Parlantes","Teclado","UPS / regulador","Otros"],
-"Servidor":["Cable de red","Rieles","UPS","Otros"],
-"Impresora":["Cable USB","Cartucho / tóner de repuesto","Papel","Otros"]
-};
-const estadoPorTipo={
-"Portátil":["Bisagras flojas","Buen estado","Faltan teclas","Faltan tornillos","Golpes","Pantalla marcada","Pantalla quebrada","Rayones","Sucio","Otros"],
-"PC de escritorio":["Buen estado","Faltan tornillos","Golpes","Rayones","Sucio","Tapa lateral floja","Otros"],
-"Todo en uno":["Base floja","Buen estado","Golpes","Pantalla marcada","Pantalla quebrada","Rayones","Sucio","Otros"],
-"Servidor":["Buen estado","Faltan bahías / tapas","Golpes","Rayones","Sucio","Otros"],
-"Impresora":["Bandeja dañada","Buen estado","Faltan piezas","Golpes","Rayones","Sucio","Tapa rota","Otros"]
-};
-const faltantesPC=["Cargador","Disco de almacenamiento","Memoria RAM","Otros"];
-const extrasPC=["Cargador","Mouse","Teclado","Otros"];
-const estadoPC=["Buen estado","Golpes","Rayones","Sucio","Otros"];
-let tipoActual='';
-function cambiarComponentes(cual){
- const completo=document.getElementById('chkCompleto');
- const faltan=document.getElementById('chkFaltan');
- const extras=document.getElementById('chkExtras');
- if(cual==='completo'&&completo.checked){faltan.checked=false;extras.checked=false;}
- if((cual==='faltan'&&faltan.checked)||(cual==='extras'&&extras.checked))completo.checked=false;
- actualizar();
-}
+const NA="N/A",S=s=>s.split('|');
+const faltantesPorTipo={"Portátil":S("Batería|Cargador|Disco de almacenamiento|Memoria RAM|Otros"),"PC de escritorio":S("Cable de poder|Disco de almacenamiento|Memoria RAM|Monitor|Mouse|Teclado|Otros"),"Todo en uno":S("Cable de poder|Disco de almacenamiento|Memoria RAM|Mouse|Teclado|Otros"),"Servidor":S("Cable de poder|Discos duros|Memoria RAM|Otros"),"Impresora":S("Bandeja de papel|Cable de poder|Cable USB|Cartucho / tóner|Otros")};
+const extrasPorTipo={"Portátil":S("Base refrigerante|Cargador|Estuche / bolso|Mouse|Teclado externo|Otros"),"PC de escritorio":S("Cable HDMI / VGA|Monitor|Mouse|Parlantes|Teclado|UPS / regulador|Otros"),"Todo en uno":S("Mouse|Parlantes|Teclado|UPS / regulador|Otros"),"Servidor":S("Cable de red|Rieles|UPS|Otros"),"Impresora":S("Cable USB|Cartucho / tóner de repuesto|Papel|Otros")};
+const estadoPorTipo={"Portátil":S("Bisagras flojas|Buen estado|Faltan teclas|Faltan tornillos|Golpes|Pantalla marcada|Pantalla quebrada|Rayones|Sucio|Otros"),"PC de escritorio":S("Buen estado|Faltan tornillos|Golpes|Rayones|Sucio|Tapa lateral floja|Otros"),"Todo en uno":S("Base floja|Buen estado|Golpes|Pantalla marcada|Pantalla quebrada|Rayones|Sucio|Otros"),"Servidor":S("Buen estado|Faltan bahías / tapas|Golpes|Rayones|Sucio|Otros"),"Impresora":S("Bandeja dañada|Buen estado|Faltan piezas|Golpes|Rayones|Sucio|Tapa rota|Otros")};
+const faltantesPC=S("Cargador|Disco de almacenamiento|Memoria RAM|Otros"),extrasPC=S("Cargador|Mouse|Teclado|Otros"),estadoPC=S("Buen estado|Golpes|Rayones|Sucio|Otros");
+let tipoActual='',modoImpresora=false;
+function cambiarComponentes(cual){const c=document.getElementById('chkCompleto'),f=document.getElementById('chkFaltan'),e=document.getElementById('chkExtras');if(cual==='completo'&&c.checked){f.checked=false;e.checked=false;}if((cual==='faltan'&&f.checked)||(cual==='extras'&&e.checked))c.checked=false;actualizar();}
 const modelosImpresora={
-Epson:["L110","L120","L210","L220","L3110","L3150","L3210","L3250","L355","L365","L380","L395","L4150","L4160","L4260","L5190","L5290","L6161","L6171","L6270","L805","L850","L1300","L1800","XP-2101","XP-3100","WF-2830","WF-2850","M1120","M2120","LX-350","FX-890","L1210","L1250","L3560","L5590","L6490","L8180","EcoTank L3250","EcoTank L4260","EcoTank L5290","EcoTank L6270","WorkForce WF-2930","WorkForce WF-3820","WorkForce Pro WF-4830","SureColor F170","TM-T20III","TM-T88VI"],
-HP:["DeskJet 1115","DeskJet 2135","DeskJet 2375","DeskJet 2775","DeskJet 3775","DeskJet 4155","Ink Tank 115","Ink Tank 315","Ink Tank 415","Smart Tank 515","Smart Tank 580","Smart Tank 615","LaserJet M111w","LaserJet M107a","LaserJet Pro M12w","LaserJet Pro M15w","LaserJet Pro M404dn","LaserJet Pro MFP M428fdw","LaserJet MFP M141w","Neverstop 1000w","Neverstop 1200w","DeskJet 1275","DeskJet 2376","DeskJet 2875","DeskJet Plus 6475","ENVY 6055","ENVY 6455","OfficeJet 3830","OfficeJet 4650","OfficeJet Pro 8025","OfficeJet Pro 9015","Smart Tank 720","Smart Tank 750","LaserJet Pro MFP M283fdw","LaserJet Pro MFP M479fdw","Color LaserJet Pro M255dw","LaserJet Tank MFP 2602sdw"],
-Canon:["G1100","G1110","G2100","G2110","G3100","G3110","G3160","G4100","G4110","G6010","G7010","E402","E471","MG2410","MG3010","TS3110","TS3310","imageCLASS LBP6030","imageCLASS MF445dw","G1130","G2130","G3170","G4170","G5110","G6110","G7110","E3370","MG3610","TS3410","TS5310","TR4520","PIXMA G2160","PIXMA G3160","imageCLASS LBP622Cdw","imageCLASS MF264dw","imageCLASS MF753Cdw"],
-Brother:["DCP-T220","DCP-T310","DCP-T420W","DCP-T520W","DCP-T720DW","DCP-T820DW","HL-1112","HL-1212W","HL-L2320D","HL-L2360DW","DCP-L2540DW","MFC-L2700DW","MFC-L5900DW","DCP-T230","DCP-T430W","DCP-T530DW","DCP-T730DW","DCP-T830DW","HL-L2370DW","HL-L3290CDW","DCP-L3551CDW","MFC-L3770CDW","MFC-J1205W","MFC-J4335DW","QL-800","TD-4550DN"],
-Samsung:["ML-2165","ML-2165W","M2020","M2020W","M2070","M2070W","Xpress SL-M2020","Xpress SL-M2070W","CLP-365","CLX-3305","ML-1865","ML-2525","M2625","M2825DW","M3375FD","ProXpress M3320ND","ProXpress M4070FR","CLP-680DW","CLX-6260FW"],
-Ricoh:["SP 311DN","SP 3710DN","SP C250DN","MP 2014","MP 2501","IM 2702","SP 277DNwX","SP 330DN","SP C261DNw","MP 2555","MP 3055","IM 350F","IM C2000","P C600"],
-Kyocera:["FS-1040","FS-1060DN","ECOSYS P2235dn","ECOSYS M2040dn","ECOSYS M2640idw","FS-1120D","FS-1370DN","ECOSYS P2040dn","ECOSYS P3145dn","ECOSYS M2540dw","ECOSYS M3145dn","ECOSYS M3655idn","TASKalfa 2554ci"],
-Xerox:["Phaser 3020","WorkCentre 3025","B205","B210","VersaLink B400","Phaser 3330","WorkCentre 3345","B215","B310","C235","VersaLink B405","VersaLink C405","AltaLink C8135"],
-Lexmark:["MS310d","MS410d","MS510dn","MX310dn","MX410de","MX510de","CS310dn","CX410de","B2236dw","MB2236adw","MS431dw","MX431adn"],
-Pantum:["P2500W","P2509W","P3010DW","M6500","M6509NW","M6550NW","M7100DW","BM5100FDW","CM1100DN"],
-"Zebra / térmica":["GK420t","GX430t","ZD220","ZD421","ZT230","ZT411","LP2844","GC420t"]
-};
-const fallasImpresora={
-"No imprime":"La impresora ingresa porque no imprime, aunque recibe la orden desde el equipo.",
-"Atasco de papel":"La impresora ingresa por atascos constantes de papel durante la impresión.",
-"No jala el papel":"La impresora ingresa porque no jala el papel de la bandeja.",
-"Manchas en la hoja":"La impresora ingresa porque imprime con manchas en las hojas.",
-"Líneas al imprimir":"La impresora ingresa porque imprime con líneas en las hojas.",
-"Cabezal tapado":"La impresora ingresa con el cabezal tapado, imprimiendo incompleto o sin algún color.",
-"Imprime borroso":"La impresora ingresa porque imprime borroso o con baja calidad.",
-"Error de tinta / tóner":"La impresora ingresa con error de tinta o de tóner.",
-"Ruido al imprimir":"La impresora ingresa por ruido anormal durante la impresión.",
-"No escanea":"La impresora ingresa porque no escanea, aunque imprime correctamente.",
-"Luces de error encendidas":"La impresora ingresa con las luces de error encendidas y sin funcionar.",
-"Requiere mantenimiento":"La impresora ingresa para mantenimiento general.",
-"Otros":""
-};
+Epson:S("L110|L120|L210|L220|L3110|L3150|L3210|L3250|L355|L365|L380|L395|L4150|L4160|L4260|L5190|L5290|L6161|L6171|L6270|L805|L850|L1300|L1800|XP-2101|XP-3100|WF-2830|WF-2850|M1120|M2120|LX-350|FX-890|L1210|L1250|L3560|L5590|L6490|L8180|EcoTank L3250|EcoTank L4260|EcoTank L5290|EcoTank L6270|WorkForce WF-2930|WorkForce WF-3820|WorkForce Pro WF-4830|SureColor F170|TM-T20III|TM-T88VI"),
+HP:S("DeskJet 1115|DeskJet 2135|DeskJet 2375|DeskJet 2775|DeskJet 3775|DeskJet 4155|Ink Tank 115|Ink Tank 315|Ink Tank 415|Smart Tank 515|Smart Tank 580|Smart Tank 615|LaserJet M111w|LaserJet M107a|LaserJet Pro M12w|LaserJet Pro M15w|LaserJet Pro M404dn|LaserJet Pro MFP M428fdw|LaserJet MFP M141w|Neverstop 1000w|Neverstop 1200w|DeskJet 1275|DeskJet 2376|DeskJet 2875|DeskJet Plus 6475|ENVY 6055|ENVY 6455|OfficeJet 3830|OfficeJet 4650|OfficeJet Pro 8025|OfficeJet Pro 9015|Smart Tank 720|Smart Tank 750|LaserJet Pro MFP M283fdw|LaserJet Pro MFP M479fdw|Color LaserJet Pro M255dw|LaserJet Tank MFP 2602sdw"),
+Canon:S("G1100|G1110|G2100|G2110|G3100|G3110|G3160|G4100|G4110|G6010|G7010|E402|E471|MG2410|MG3010|TS3110|TS3310|imageCLASS LBP6030|imageCLASS MF445dw|G1130|G2130|G3170|G4170|G5110|G6110|G7110|E3370|MG3610|TS3410|TS5310|TR4520|PIXMA G2160|PIXMA G3160|imageCLASS LBP622Cdw|imageCLASS MF264dw|imageCLASS MF753Cdw"),
+Brother:S("DCP-T220|DCP-T310|DCP-T420W|DCP-T520W|DCP-T720DW|DCP-T820DW|HL-1112|HL-1212W|HL-L2320D|HL-L2360DW|DCP-L2540DW|MFC-L2700DW|MFC-L5900DW|DCP-T230|DCP-T430W|DCP-T530DW|DCP-T730DW|DCP-T830DW|HL-L2370DW|HL-L3290CDW|DCP-L3551CDW|MFC-L3770CDW|MFC-J1205W|MFC-J4335DW|QL-800|TD-4550DN"),
+Samsung:S("ML-2165|ML-2165W|M2020|M2020W|M2070|M2070W|Xpress SL-M2020|Xpress SL-M2070W|CLP-365|CLX-3305|ML-1865|ML-2525|M2625|M2825DW|M3375FD|ProXpress M3320ND|ProXpress M4070FR|CLP-680DW|CLX-6260FW"),
+Ricoh:S("SP 311DN|SP 3710DN|SP C250DN|MP 2014|MP 2501|IM 2702|SP 277DNwX|SP 330DN|SP C261DNw|MP 2555|MP 3055|IM 350F|IM C2000|P C600"),
+Kyocera:S("FS-1040|FS-1060DN|ECOSYS P2235dn|ECOSYS M2040dn|ECOSYS M2640idw|FS-1120D|FS-1370DN|ECOSYS P2040dn|ECOSYS P3145dn|ECOSYS M2540dw|ECOSYS M3145dn|ECOSYS M3655idn|TASKalfa 2554ci"),
+Xerox:S("Phaser 3020|WorkCentre 3025|B205|B210|VersaLink B400|Phaser 3330|WorkCentre 3345|B215|B310|C235|VersaLink B405|VersaLink C405|AltaLink C8135"),
+Lexmark:S("MS310d|MS410d|MS510dn|MX310dn|MX410de|MX510de|CS310dn|CX410de|B2236dw|MB2236adw|MS431dw|MX431adn"),
+Pantum:S("P2500W|P2509W|P3010DW|M6500|M6509NW|M6550NW|M7100DW|BM5100FDW|CM1100DN"),
+"Zebra / térmica":S("GK420t|GX430t|ZD220|ZD421|ZT230|ZT411|LP2844|GC420t")};
+const fallasImpresora={"No imprime":"La impresora ingresa porque no imprime, aunque recibe la orden desde el equipo.","Atasco de papel":"La impresora ingresa por atascos constantes de papel durante la impresión.","No jala el papel":"La impresora ingresa porque no jala el papel de la bandeja.","Manchas en la hoja":"La impresora ingresa porque imprime con manchas en las hojas.","Líneas al imprimir":"La impresora ingresa porque imprime con líneas en las hojas.","Cabezal tapado":"La impresora ingresa con el cabezal tapado, imprimiendo incompleto o sin algún color.","Imprime borroso":"La impresora ingresa porque imprime borroso o con baja calidad.","Error de tinta / tóner":"La impresora ingresa con error de tinta o de tóner.","Ruido al imprimir":"La impresora ingresa por ruido anormal durante la impresión.","No escanea":"La impresora ingresa porque no escanea, aunque imprime correctamente.","Luces de error encendidas":"La impresora ingresa con las luces de error encendidas y sin funcionar.","Requiere mantenimiento":"La impresora ingresa para mantenimiento general.","Otros":""};
 const solucionesImpresora={
 "Limpieza de cabezal":{t:"Se realizó limpieza del cabezal de impresión y prueba de inyectores, verificando la salida correcta de todos los colores.",g:1},
 "Purga de tinta":{t:"Se realizó purga del sistema de tinta, eliminando burbujas de aire de las mangueras y verificando el flujo correcto de tinta.",g:1},
@@ -246,218 +200,60 @@ const solucionesImpresora={
 "Actualización de drivers":{t:"Se instalaron o actualizaron los drivers de la impresora y se verificó la impresión y el escaneo desde el equipo.",g:1},
 "Configuración wifi / red":{t:"Se configuró la impresora en la red wifi y se verificó la impresión desde los equipos.",g:1},
 "Reparación de escáner":{t:"Se revisó y reparó el sistema de escaneo y se verificó su funcionamiento correcto.",g:1},
-"Otros":{t:"",g:0}
-};
-let modoImpresora=false;
+"Otros":{t:"",g:0}};
 const modelos={
-HP:["Pavilion 14","Pavilion 15","Pavilion 17","Pavilion Gaming 15","Pavilion x360","Envy 13","Envy 15","Envy x360","Spectre x360","EliteBook 830","EliteBook 840","EliteBook 850","ProBook 430","ProBook 440","ProBook 450","ProBook 455","ZBook Firefly","Victus 15","Victus 16","Omen 15","Omen 16","HP 14","HP 15","HP 240 G8","HP 245 G9","HP 250 G8","HP 255 G9","Stream 14","Chromebook 14","All-in-One 22","All-in-One 24","Pavilion All-in-One 27","ProOne 400","EliteOne 800","Pavilion Desktop TP01","Omen 25L","Omen 30L","ProDesk 400","ProDesk 600","EliteDesk 800","Pavilion Aero 13","Pavilion Plus 14","Pavilion Plus 16","Envy 14","Envy 16","Envy 17","Spectre x360 14","Spectre x360 16","EliteBook 630","EliteBook 640","EliteBook 650","EliteBook 835","EliteBook 845","EliteBook 865","ProBook 445","ProBook 455 G10","ZBook Fury 16","ZBook Power G10","Victus 16-r","Omen Transcend 14","Omen Transcend 16","HP 15-fc","HP 15-fd","HP 17-cn","Chromebook 15","Chromebook x360","All-in-One 27","Envy Move","Pavilion Desktop TG01","Victus 15L","Omen 35L","Omen 40L","ProDesk 405","ProDesk 800","EliteDesk 805","Elite Mini 600"],
-Dell:["Inspiron 14","Inspiron 15","Inspiron 16","Inspiron 3000","Inspiron 5000","Latitude 3420","Latitude 3520","Latitude 5420","Latitude 5520","Latitude 7420","Vostro 3400","Vostro 3500","Vostro 5402","Vostro 5502","XPS 13","XPS 15","XPS 17","G15 Gaming","G16 Gaming","Alienware m15","Precision 3560","Inspiron 3880","Inspiron 3910","XPS 8940","Alienware Aurora R15","OptiPlex 3060","OptiPlex 3080","OptiPlex 5080","OptiPlex 7080","Vostro 3888","Precision 3650","Inspiron 24 AIO","Inspiron 27 AIO","OptiPlex 7490 AIO","Inspiron 13","Inspiron 14 2-en-1","Inspiron 16 Plus","Latitude 3340","Latitude 3440","Latitude 3540","Latitude 5340","Latitude 5440","Latitude 5540","Latitude 7340","Latitude 7440","Latitude 7640","Latitude 9440","Vostro 3420","Vostro 3520","Vostro 5620","XPS 13 Plus","XPS 14","XPS 16","G14 Gaming","Alienware m16","Alienware m18","Alienware x14","Alienware x16","Precision 3581","Precision 5480","Precision 5680","Precision 7780","Inspiron 3020","Inspiron 3030","XPS 8960","Alienware Aurora R16","OptiPlex 7010","OptiPlex 7020","OptiPlex 3000","OptiPlex 5000","OptiPlex 7000","Vostro 3020","Precision 3660","Precision 5860"],
-Lenovo:["IdeaPad 1","IdeaPad 3","IdeaPad 5","IdeaPad Slim 3","IdeaPad Slim 5","IdeaPad Flex 5","IdeaPad Gaming 3","ThinkPad E14","ThinkPad E15","ThinkPad L14","ThinkPad T14","ThinkPad T15","ThinkPad T480","ThinkPad T490","ThinkPad X1 Carbon","Legion 5","Legion 5 Pro","Legion 7","Yoga Slim 7","V14","V15","IdeaCentre 3","IdeaCentre 5","Legion Tower 5","ThinkCentre M70q","ThinkCentre M70s","ThinkCentre M70t","IdeaCentre AIO 3","IdeaCentre AIO 5","IdeaPad Slim 3i","IdeaPad Slim 5i","IdeaPad Pro 5","IdeaPad Flex 5i","IdeaPad Duet 3","ThinkPad E14 Gen 5","ThinkPad E16","ThinkPad L15","ThinkPad L16","ThinkPad T14s","ThinkPad T16","ThinkPad P14s","ThinkPad P16","ThinkPad X1 Yoga","ThinkPad X13","Legion Pro 5","Legion Pro 7","Legion Slim 5","Legion 9i","Yoga 7","Yoga 9i","Yoga Book 9i","Yoga Slim 6","Yoga Slim 7i","LOQ 15","LOQ 16","V14 G4","V15 G4","IdeaCentre Mini","IdeaCentre Gaming 5","Legion Tower 7i","ThinkCentre M75q","ThinkCentre M90q","ThinkStation P360","ThinkStation P3"],
-Asus:["VivoBook 14","VivoBook 15","VivoBook 16","VivoBook Pro 15","ZenBook 13","ZenBook 14","ZenBook Flip","TUF Gaming A15","TUF Gaming F15","TUF Gaming F17","ROG Strix G15","ROG Strix G17","ROG Zephyrus G14","ExpertBook B1","X409","X415","X515","M515","E410","ROG Strix GT15","ExpertCenter D5","ExpertCenter D7","Asus M3400 AIO","Vivobook Go 14","Vivobook Go 15","Vivobook S 14","Vivobook S 15","Vivobook S 16","Vivobook Pro 14","Vivobook Pro 16","Zenbook 14 OLED","Zenbook 15 OLED","Zenbook Duo","Zenbook S 13","Zenbook S 16","TUF Gaming A16","TUF Gaming A17","TUF Gaming F16","ROG Strix G16","ROG Strix G18","ROG Strix Scar 16","ROG Strix Scar 18","ROG Zephyrus G16","ROG Zephyrus M16","ROG Flow X13","ROG Flow Z13","ExpertBook B2","ExpertBook B5","ExpertBook P1","Chromebook CX1","Chromebook Flip CX5","ROG G22CH","ROG Strix G10","ExpertCenter D9","Asus S500"],
-Acer:["Aspire 3","Aspire 5","Aspire 7","Aspire Vero","Nitro 5","Nitro 16","Predator Helios 300","Swift 3","Swift 5","Spin 3","TravelMate P2","TravelMate P4","Extensa 15","Aspire TC","Aspire XC","Nitro N50","Predator Orion 3000","Veriton X","Aspire C22 AIO","Aspire C24 AIO","Aspire C27 AIO","Aspire 14","Aspire 15","Aspire Lite 14","Aspire Lite 15","Aspire Go 14","Aspire Go 15","Nitro V 15","Nitro V 16","Nitro 17","Predator Helios 16","Predator Helios 18","Predator Triton 14","Swift 14","Swift Go 14","Swift Go 16","Swift X 14","Spin 5","TravelMate P6","Extensa 14","Chromebook 315","Chromebook Spin 713","Aspire TC-1780","Nitro N50-650","Predator Orion 5000","Veriton M","Veriton Z"],
-MSI:["GF63 Thin","GF65 Thin","Katana 15","Katana GF66","Pulse GL66","Crosshair 15","Modern 14","Modern 15","Prestige 14","Summit E14","Raider GE76","Stealth 15M","MAG Infinite","MPG Trident","PRO DP20","Modern AM242 AIO","Thin 15","Cyborg 14","Cyborg 15","Katana 17","Sword 16","Sword 17","Pulse 16","Pulse 17","Crosshair 16","Crosshair 17","Vector GP68","Vector GP78","Raider GE68","Raider GE78","Titan GT77","Stealth 14 Studio","Stealth 16 Studio","Stealth 17 Studio","Modern 14 C","Prestige 13 AI","Prestige 16 AI","Summit E16","Creator M14","Creator Z17","MAG Codex","MPG Infinite X2","PRO DP21","PRO AP272"],
-Apple:["MacBook Air 13 M1","MacBook Air 13 M2","MacBook Air 15 M2","MacBook Air M3","MacBook Pro 13","MacBook Pro 14","MacBook Pro 16","iMac 21.5","iMac 24","iMac 27","Mac mini M1","Mac mini M2","Mac Studio","Mac Pro","MacBook Air 13 M3","MacBook Air 15 M3","MacBook Air 13 M4","MacBook Air 15 M4","MacBook Pro 14 M3","MacBook Pro 14 M3 Pro","MacBook Pro 14 M3 Max","MacBook Pro 16 M3 Pro","MacBook Pro 16 M3 Max","MacBook Pro 14 M4","MacBook Pro 14 M4 Pro","MacBook Pro 14 M4 Max","MacBook Pro 16 M4 Pro","MacBook Pro 16 M4 Max","iMac 24 M3","iMac 24 M4","Mac mini M2 Pro","Mac mini M4","Mac mini M4 Pro","Mac Studio M2 Max","Mac Studio M2 Ultra"],
-Samsung:["Galaxy Book","Galaxy Book2","Galaxy Book3","Galaxy Book4","Galaxy Book Pro","Galaxy Book Flex","NP300E4","NP350V5","NP530U","Galaxy Book3 360","Galaxy Book3 Pro","Galaxy Book3 Ultra","Galaxy Book4 360","Galaxy Book4 Pro","Galaxy Book4 Pro 360","Galaxy Book4 Ultra","Galaxy Book4 Edge","Galaxy Book5 Pro","Galaxy Book5 Pro 360","Notebook 7","Notebook 9","Odyssey Z"],
-Toshiba:["Satellite C40","Satellite C55","Satellite L40","Satellite L55","Satellite P50","Tecra A40","Tecra A50","Portege X30","Satellite C45","Satellite L45","Satellite L50","Satellite P55","Satellite Radius","Tecra A40-J","Tecra A50-J","Tecra X40","Portege X30L","Dynabook Satellite Pro C40","Dynabook Satellite Pro L50","Dynabook Tecra A40","Dynabook Portégé X30"],
-"Sony Vaio":["Vaio Fit 14","Vaio Fit 15","Vaio Pro 13","Vaio E Series","Vaio S Series","Vaio FE14","Vaio FE15","Vaio F16","Vaio SX12","Vaio SX14","Vaio Z"],
-Compaq:["Presario CQ40","Presario CQ42","Presario CQ43","Presario CQ56","Presario CQ57","Presario CQ35","Presario CQ45","Presario CQ60","Presario CQ61","Presario 15","Presario 21"],
-LG:["Gram 14","Gram 15","Gram 16","Gram 17","Ultra PC 14","Ultra PC 15","Gram Pro 16","Gram Pro 17","Gram SuperSlim","Gram 2-en-1 14","Gram 2-en-1 16","UltraGear 17"],
-Huawei:["MateBook D14","MateBook D15","MateBook D16","MateBook 14","MateBook 14s","MateBook X Pro","MateBook E","MateBook 13","MateBook 16s","MateBook D14 SE","MateBook D16 SE","MateBook X"],
-Xiaomi:["RedmiBook 14","RedmiBook 15","RedmiBook 16","RedmiBook Pro 14","RedmiBook Pro 15","RedmiBook Pro 16","Mi Notebook 14","Mi Notebook Pro 14","Mi Notebook Pro 15","Xiaomi Book Pro 14","Xiaomi Book Pro 16"],
-Chuwi:["HeroBook Pro","GemiBook","GemiBook Pro","CoreBook X","LarkBook","FreeBook","MiniBook X"],
-Gateway:["Ultra Slim 14","Ultra Slim 15","Creator Series 15","Gaming Series 15"],
-Positivo:["Master N40","Master N50","Vision C14","Vision C15","Duo C464"],
-Banghó:["Max G5","Max G6","Bes G5","Bes G6","Mov i5","Mov i7"],
-Exo:["Smart P33","Smart X5","Wave i3","Wave i5","Joy"],
-"PC armado / genérico":["PC armado gamer","PC armado oficina","PC armado diseño","Mini PC genérico","All in One genérico"]
-};
+HP:S("Pavilion 14|Pavilion 15|Pavilion 17|Pavilion Gaming 15|Pavilion x360|Envy 13|Envy 15|Envy x360|Spectre x360|EliteBook 830|EliteBook 840|EliteBook 850|ProBook 430|ProBook 440|ProBook 450|ProBook 455|ZBook Firefly|Victus 15|Victus 16|Omen 15|Omen 16|HP 14|HP 15|HP 240 G8|HP 245 G9|HP 250 G8|HP 255 G9|Stream 14|Chromebook 14|All-in-One 22|All-in-One 24|Pavilion All-in-One 27|ProOne 400|EliteOne 800|Pavilion Desktop TP01|Omen 25L|Omen 30L|ProDesk 400|ProDesk 600|EliteDesk 800|Pavilion Aero 13|Pavilion Plus 14|Pavilion Plus 16|Envy 14|Envy 16|Envy 17|Spectre x360 14|Spectre x360 16|EliteBook 630|EliteBook 640|EliteBook 650|EliteBook 835|EliteBook 845|EliteBook 865|ProBook 445|ProBook 455 G10|ZBook Fury 16|ZBook Power G10|Victus 16-r|Omen Transcend 14|Omen Transcend 16|HP 15-fc|HP 15-fd|HP 17-cn|Chromebook 15|Chromebook x360|All-in-One 27|Envy Move|Pavilion Desktop TG01|Victus 15L|Omen 35L|Omen 40L|ProDesk 405|ProDesk 800|EliteDesk 805|Elite Mini 600"),
+Dell:S("Inspiron 14|Inspiron 15|Inspiron 16|Inspiron 3000|Inspiron 5000|Latitude 3420|Latitude 3520|Latitude 5420|Latitude 5520|Latitude 7420|Vostro 3400|Vostro 3500|Vostro 5402|Vostro 5502|XPS 13|XPS 15|XPS 17|G15 Gaming|G16 Gaming|Alienware m15|Precision 3560|Inspiron 3880|Inspiron 3910|XPS 8940|Alienware Aurora R15|OptiPlex 3060|OptiPlex 3080|OptiPlex 5080|OptiPlex 7080|Vostro 3888|Precision 3650|Inspiron 24 AIO|Inspiron 27 AIO|OptiPlex 7490 AIO|Inspiron 13|Inspiron 14 2-en-1|Inspiron 16 Plus|Latitude 3340|Latitude 3440|Latitude 3540|Latitude 5340|Latitude 5440|Latitude 5540|Latitude 7340|Latitude 7440|Latitude 7640|Latitude 9440|Vostro 3420|Vostro 3520|Vostro 5620|XPS 13 Plus|XPS 14|XPS 16|G14 Gaming|Alienware m16|Alienware m18|Alienware x14|Alienware x16|Precision 3581|Precision 5480|Precision 5680|Precision 7780|Inspiron 3020|Inspiron 3030|XPS 8960|Alienware Aurora R16|OptiPlex 7010|OptiPlex 7020|OptiPlex 3000|OptiPlex 5000|OptiPlex 7000|Vostro 3020|Precision 3660|Precision 5860"),
+Lenovo:S("IdeaPad 1|IdeaPad 3|IdeaPad 5|IdeaPad Slim 3|IdeaPad Slim 5|IdeaPad Flex 5|IdeaPad Gaming 3|ThinkPad E14|ThinkPad E15|ThinkPad L14|ThinkPad T14|ThinkPad T15|ThinkPad T480|ThinkPad T490|ThinkPad X1 Carbon|Legion 5|Legion 5 Pro|Legion 7|Yoga Slim 7|V14|V15|IdeaCentre 3|IdeaCentre 5|Legion Tower 5|ThinkCentre M70q|ThinkCentre M70s|ThinkCentre M70t|IdeaCentre AIO 3|IdeaCentre AIO 5|IdeaPad Slim 3i|IdeaPad Slim 5i|IdeaPad Pro 5|IdeaPad Flex 5i|IdeaPad Duet 3|ThinkPad E14 Gen 5|ThinkPad E16|ThinkPad L15|ThinkPad L16|ThinkPad T14s|ThinkPad T16|ThinkPad P14s|ThinkPad P16|ThinkPad X1 Yoga|ThinkPad X13|Legion Pro 5|Legion Pro 7|Legion Slim 5|Legion 9i|Yoga 7|Yoga 9i|Yoga Book 9i|Yoga Slim 6|Yoga Slim 7i|LOQ 15|LOQ 16|V14 G4|V15 G4|IdeaCentre Mini|IdeaCentre Gaming 5|Legion Tower 7i|ThinkCentre M75q|ThinkCentre M90q|ThinkStation P360|ThinkStation P3"),
+Asus:S("VivoBook 14|VivoBook 15|VivoBook 16|VivoBook Pro 15|ZenBook 13|ZenBook 14|ZenBook Flip|TUF Gaming A15|TUF Gaming F15|TUF Gaming F17|ROG Strix G15|ROG Strix G17|ROG Zephyrus G14|ExpertBook B1|X409|X415|X515|M515|E410|ROG Strix GT15|ExpertCenter D5|ExpertCenter D7|Asus M3400 AIO|Vivobook Go 14|Vivobook Go 15|Vivobook S 14|Vivobook S 15|Vivobook S 16|Vivobook Pro 14|Vivobook Pro 16|Zenbook 14 OLED|Zenbook 15 OLED|Zenbook Duo|Zenbook S 13|Zenbook S 16|TUF Gaming A16|TUF Gaming A17|TUF Gaming F16|ROG Strix G16|ROG Strix G18|ROG Strix Scar 16|ROG Strix Scar 18|ROG Zephyrus G16|ROG Zephyrus M16|ROG Flow X13|ROG Flow Z13|ExpertBook B2|ExpertBook B5|ExpertBook P1|Chromebook CX1|Chromebook Flip CX5|ROG G22CH|ROG Strix G10|ExpertCenter D9|Asus S500"),
+Acer:S("Aspire 3|Aspire 5|Aspire 7|Aspire Vero|Nitro 5|Nitro 16|Predator Helios 300|Swift 3|Swift 5|Spin 3|TravelMate P2|TravelMate P4|Extensa 15|Aspire TC|Aspire XC|Nitro N50|Predator Orion 3000|Veriton X|Aspire C22 AIO|Aspire C24 AIO|Aspire C27 AIO|Aspire 14|Aspire 15|Aspire Lite 14|Aspire Lite 15|Aspire Go 14|Aspire Go 15|Nitro V 15|Nitro V 16|Nitro 17|Predator Helios 16|Predator Helios 18|Predator Triton 14|Swift 14|Swift Go 14|Swift Go 16|Swift X 14|Spin 5|TravelMate P6|Extensa 14|Chromebook 315|Chromebook Spin 713|Aspire TC-1780|Nitro N50-650|Predator Orion 5000|Veriton M|Veriton Z"),
+MSI:S("GF63 Thin|GF65 Thin|Katana 15|Katana GF66|Pulse GL66|Crosshair 15|Modern 14|Modern 15|Prestige 14|Summit E14|Raider GE76|Stealth 15M|MAG Infinite|MPG Trident|PRO DP20|Modern AM242 AIO|Thin 15|Cyborg 14|Cyborg 15|Katana 17|Sword 16|Sword 17|Pulse 16|Pulse 17|Crosshair 16|Crosshair 17|Vector GP68|Vector GP78|Raider GE68|Raider GE78|Titan GT77|Stealth 14 Studio|Stealth 16 Studio|Stealth 17 Studio|Modern 14 C|Prestige 13 AI|Prestige 16 AI|Summit E16|Creator M14|Creator Z17|MAG Codex|MPG Infinite X2|PRO DP21|PRO AP272"),
+Apple:S("MacBook Air 13 M1|MacBook Air 13 M2|MacBook Air 15 M2|MacBook Air M3|MacBook Pro 13|MacBook Pro 14|MacBook Pro 16|iMac 21.5|iMac 24|iMac 27|Mac mini M1|Mac mini M2|Mac Studio|Mac Pro|MacBook Air 13 M3|MacBook Air 15 M3|MacBook Air 13 M4|MacBook Air 15 M4|MacBook Pro 14 M3|MacBook Pro 14 M3 Pro|MacBook Pro 14 M3 Max|MacBook Pro 16 M3 Pro|MacBook Pro 16 M3 Max|MacBook Pro 14 M4|MacBook Pro 14 M4 Pro|MacBook Pro 14 M4 Max|MacBook Pro 16 M4 Pro|MacBook Pro 16 M4 Max|iMac 24 M3|iMac 24 M4|Mac mini M2 Pro|Mac mini M4|Mac mini M4 Pro|Mac Studio M2 Max|Mac Studio M2 Ultra"),
+Samsung:S("Galaxy Book|Galaxy Book2|Galaxy Book3|Galaxy Book4|Galaxy Book Pro|Galaxy Book Flex|NP300E4|NP350V5|NP530U|Galaxy Book3 360|Galaxy Book3 Pro|Galaxy Book3 Ultra|Galaxy Book4 360|Galaxy Book4 Pro|Galaxy Book4 Pro 360|Galaxy Book4 Ultra|Galaxy Book4 Edge|Galaxy Book5 Pro|Galaxy Book5 Pro 360|Notebook 7|Notebook 9|Odyssey Z"),
+Toshiba:S("Satellite C40|Satellite C55|Satellite L40|Satellite L55|Satellite P50|Tecra A40|Tecra A50|Portege X30|Satellite C45|Satellite L45|Satellite L50|Satellite P55|Satellite Radius|Tecra A40-J|Tecra A50-J|Tecra X40|Portege X30L|Dynabook Satellite Pro C40|Dynabook Satellite Pro L50|Dynabook Tecra A40|Dynabook Portégé X30"),
+"Sony Vaio":S("Vaio Fit 14|Vaio Fit 15|Vaio Pro 13|Vaio E Series|Vaio S Series|Vaio FE14|Vaio FE15|Vaio F16|Vaio SX12|Vaio SX14|Vaio Z"),
+Compaq:S("Presario CQ40|Presario CQ42|Presario CQ43|Presario CQ56|Presario CQ57|Presario CQ35|Presario CQ45|Presario CQ60|Presario CQ61|Presario 15|Presario 21"),
+LG:S("Gram 14|Gram 15|Gram 16|Gram 17|Ultra PC 14|Ultra PC 15|Gram Pro 16|Gram Pro 17|Gram SuperSlim|Gram 2-en-1 14|Gram 2-en-1 16|UltraGear 17"),
+Huawei:S("MateBook D14|MateBook D15|MateBook D16|MateBook 14|MateBook 14s|MateBook X Pro|MateBook E|MateBook 13|MateBook 16s|MateBook D14 SE|MateBook D16 SE|MateBook X"),
+Xiaomi:S("RedmiBook 14|RedmiBook 15|RedmiBook 16|RedmiBook Pro 14|RedmiBook Pro 15|RedmiBook Pro 16|Mi Notebook 14|Mi Notebook Pro 14|Mi Notebook Pro 15|Xiaomi Book Pro 14|Xiaomi Book Pro 16"),
+Chuwi:S("HeroBook Pro|GemiBook|GemiBook Pro|CoreBook X|LarkBook|FreeBook|MiniBook X"),
+Gateway:S("Ultra Slim 14|Ultra Slim 15|Creator Series 15|Gaming Series 15"),
+Positivo:S("Master N40|Master N50|Vision C14|Vision C15|Duo C464"),
+Banghó:S("Max G5|Max G6|Bes G5|Bes G6|Mov i5|Mov i7"),
+Exo:S("Smart P33|Smart X5|Wave i3|Wave i5|Joy"),
+"PC armado / genérico":S("PC armado gamer|PC armado oficina|PC armado diseño|Mini PC genérico|All in One genérico")};
 const cpus={
 "Portátil":{
-Intel:["Intel Atom x5-Z8350","Intel Atom x5-Z8500","Intel Atom x7-Z8700","Intel Celeron N2805","Intel Celeron N2830","Intel Celeron N2840","Intel Celeron N2940","Intel Celeron N3050","Intel Celeron N3060","Intel Celeron N3150","Intel Celeron N3160","Intel Celeron N3350","Intel Celeron N3450","Intel Celeron N4000","Intel Celeron N4020","Intel Celeron N4100","Intel Celeron N4120","Intel Celeron N4500","Intel Celeron N4505","Intel Celeron N5100","Intel Celeron N5105","Intel Celeron N6000","Intel Celeron 3205U","Intel Celeron 3215U","Intel Celeron 3855U","Intel Celeron 3865U","Intel Celeron 3965U","Intel Celeron 4205U","Intel Celeron 5205U","Intel Celeron 6305","Intel Pentium N3530","Intel Pentium N3540","Intel Pentium N3700","Intel Pentium N3710","Intel Pentium N4200","Intel Pentium Silver N5000","Intel Pentium Silver N5030","Intel Pentium Silver N6000","Intel Pentium Gold 4415U","Intel Pentium Gold 4417U","Intel Pentium Gold 5405U","Intel Pentium Gold 6405U","Intel Pentium Gold 7505","Intel Pentium Gold 8505","Intel Processor N50","Intel Processor N95","Intel Processor N97","Intel Processor N100","Intel Processor N200","Intel Processor U300","Intel Processor U300E","Intel Core M3-6Y30","Intel Core M3-7Y30","Intel Core M5-6Y54","Intel Core M7-6Y75","Intel Core i3-3110M","Intel Core i3-3217U","Intel Core i3-4005U","Intel Core i3-4010U","Intel Core i3-4025U","Intel Core i3-4030U","Intel Core i3-5005U","Intel Core i3-5010U","Intel Core i3-5015U","Intel Core i3-5020U","Intel Core i3-6006U","Intel Core i3-6060U","Intel Core i3-6098P","Intel Core i3-6100U","Intel Core i3-6157U","Intel Core i3-7020U","Intel Core i3-7100U","Intel Core i3-7130U","Intel Core i3-8130U","Intel Core i3-8145U","Intel Core i3-1005G1","Intel Core i3-1005G2","Intel Core i3-10110U","Intel Core i3-1115G4","Intel Core i3-1115G4E","Intel Core i3-1125G4","Intel Core i3-1215U","Intel Core i3-1305U","Intel Core i3-1315U","Intel Core 3 100U","Intel Core 3 100UL","Intel Core 5 120U","Intel Core 5 120UL","Intel Core i5-3210M","Intel Core i5-3317U","Intel Core i5-3337U","Intel Core i5-4200M","Intel Core i5-4200U","Intel Core i5-4210M","Intel Core i5-4210U","Intel Core i5-4300M","Intel Core i5-4300U","Intel Core i5-4310M","Intel Core i5-4310U","Intel Core i5-5200U","Intel Core i5-5250U","Intel Core i5-5257U","Intel Core i5-5287U","Intel Core i5-5300U","Intel Core i5-5350U","Intel Core i5-6200U","Intel Core i5-6260U","Intel Core i5-6267U","Intel Core i5-6287U","Intel Core i5-6300U","Intel Core i5-6300HQ","Intel Core i5-6360U","Intel Core i5-6440HQ","Intel Core i5-7200U","Intel Core i5-7260U","Intel Core i5-7267U","Intel Core i5-7287U","Intel Core i5-7300U","Intel Core i5-7300HQ","Intel Core i5-7360U","Intel Core i5-7440HQ","Intel Core i5-8250U","Intel Core i5-8265U","Intel Core i5-8269U","Intel Core i5-8279U","Intel Core i5-8289U","Intel Core i5-8300H","Intel Core i5-8310U","Intel Core i5-8350U","Intel Core i5-8400H","Intel Core i5-9300H","Intel Core i5-9300HF","Intel Core i5-10210U","Intel Core i5-10210Y","Intel Core i5-10300H","Intel Core i5-10310U","Intel Core i5-1035G1","Intel Core i5-1035G4","Intel Core i5-1035G7","Intel Core i5-1038NG7","Intel Core i5-10400H","Intel Core i5-10500H","Intel Core i5-11300H","Intel Core i5-11320H","Intel Core i5-1135G7","Intel Core i5-11400H","Intel Core i5-1155G7","Intel Core i5-1235U","Intel Core i5-1240P","Intel Core i5-12450H","Intel Core i5-12450HX","Intel Core i5-12500H","Intel Core i5-1250P","Intel Core i5-12600H","Intel Core i5-12600HX","Intel Core i5-1334U","Intel Core i5-1335U","Intel Core i5-1340P","Intel Core i5-13420H","Intel Core i5-13450HX","Intel Core i5-13500H","Intel Core i5-13500HX","Intel Core i5-13600H","Intel Core i5-13600HX","Intel Core i5-14450HX","Intel Core i5-14500HX","Intel Core i7-3517U","Intel Core i7-3537U","Intel Core i7-3610QM","Intel Core i7-3630QM","Intel Core i7-3632QM","Intel Core i7-4500U","Intel Core i7-4510U","Intel Core i7-4600M","Intel Core i7-4600U","Intel Core i7-4610M","Intel Core i7-4700HQ","Intel Core i7-4700MQ","Intel Core i7-4710HQ","Intel Core i7-4710MQ","Intel Core i7-4720HQ","Intel Core i7-4800MQ","Intel Core i7-4810MQ","Intel Core i7-4900MQ","Intel Core i7-5500U","Intel Core i7-5550U","Intel Core i7-5557U","Intel Core i7-5575R","Intel Core i7-5600U","Intel Core i7-5650U","Intel Core i7-5700HQ","Intel Core i7-5750HQ","Intel Core i7-5850HQ","Intel Core i7-6500U","Intel Core i7-6560U","Intel Core i7-6567U","Intel Core i7-6600U","Intel Core i7-6600HQ","Intel Core i7-6650U","Intel Core i7-6700HQ","Intel Core i7-6770HQ","Intel Core i7-6820HQ","Intel Core i7-6920HQ","Intel Core i7-7500U","Intel Core i7-7560U","Intel Core i7-7567U","Intel Core i7-7600U","Intel Core i7-7660U","Intel Core i7-7700HQ","Intel Core i7-7820HQ","Intel Core i7-7920HQ","Intel Core i7-8550U","Intel Core i7-8565U","Intel Core i7-8569U","Intel Core i7-8570U","Intel Core i7-8589U","Intel Core i7-8665U","Intel Core i7-8750H","Intel Core i7-8850H","Intel Core i7-9750H","Intel Core i7-9750HF","Intel Core i7-9850H","Intel Core i7-10510U","Intel Core i7-10510Y","Intel Core i7-1065G7","Intel Core i7-1068NG7","Intel Core i7-10710U","Intel Core i7-10750H","Intel Core i7-10850H","Intel Core i7-10870H","Intel Core i7-10875H","Intel Core i7-11370H","Intel Core i7-11375H","Intel Core i7-1165G7","Intel Core i7-11800H","Intel Core i7-11850H","Intel Core i7-1195G7","Intel Core i7-1255U","Intel Core i7-1260P","Intel Core i7-12650H","Intel Core i7-12650HX","Intel Core i7-12700H","Intel Core i7-12800H","Intel Core i7-12800HX","Intel Core i7-12850HX","Intel Core i7-1355U","Intel Core i7-1360P","Intel Core i7-13650HX","Intel Core i7-13700H","Intel Core i7-13700HX","Intel Core i7-13800H","Intel Core i7-14650HX","Intel Core i7-14700HX","Intel Core i9-8950HK","Intel Core i9-9880H","Intel Core i9-9980HK","Intel Core i9-10885H","Intel Core i9-10980HK","Intel Core i9-11900H","Intel Core i9-11950H","Intel Core i9-11980HK","Intel Core i9-12900H","Intel Core i9-12900HK","Intel Core i9-12950HX","Intel Core i9-13900H","Intel Core i9-13900HK","Intel Core i9-13900HX","Intel Core i9-13950HX","Intel Core i9-13980HX","Intel Core i9-14900HX","Intel Core Ultra 5 125H","Intel Core Ultra 5 125U","Intel Core Ultra 5 134U","Intel Core Ultra 5 135H","Intel Core Ultra 5 135U","Intel Core Ultra 5 226V","Intel Core Ultra 5 228V","Intel Core Ultra 5 236V","Intel Core Ultra 5 238V","Intel Core Ultra 7 155H","Intel Core Ultra 7 155U","Intel Core Ultra 7 164U","Intel Core Ultra 7 165H","Intel Core Ultra 7 165U","Intel Core Ultra 7 256V","Intel Core Ultra 7 258V","Intel Core Ultra 7 265H","Intel Core Ultra 7 268V","Intel Core Ultra 9 185H","Intel Core Ultra 9 275HX","Intel Core Ultra 9 285H","Intel Core Ultra 9 285HX","Intel Xeon E-2176M","Intel Xeon E-2186M","Intel Xeon E-2276M","Intel Xeon E-2286M","Intel Xeon W-10855M","Intel Xeon W-10885M","Intel Xeon W-11855M","Intel Xeon W-11955M"],
-AMD:["AMD E1-2100","AMD E1-2500","AMD E1-6010","AMD E1-7010","AMD E2-2000","AMD E2-3000","AMD E2-3800","AMD E2-6110","AMD E2-7110","AMD E2-9000","AMD E2-9000e","AMD A4-3300M","AMD A4-5000","AMD A4-6210","AMD A4-7210","AMD A4-9120","AMD A4-9120C","AMD A4-9125","AMD A4-9220","AMD A4-9225","AMD A6-3400M","AMD A6-4400M","AMD A6-5200","AMD A6-6310","AMD A6-7310","AMD A6-9220","AMD A6-9220C","AMD A6-9225","AMD A6-9500","AMD A6-9500E","AMD A8-3500M","AMD A8-4500M","AMD A8-6410","AMD A8-7410","AMD A8-8600P","AMD A8-8700P","AMD A8-9600","AMD A9-9410","AMD A9-9420","AMD A9-9425","AMD A10-4600M","AMD A10-5750M","AMD A10-7300","AMD A10-8700P","AMD A10-9600P","AMD A10-9620P","AMD A12-9700P","AMD A12-9720P","AMD Athlon Silver 3050U","AMD Athlon Silver 3050e","AMD Athlon Gold 3150U","AMD Athlon Gold 3150C","AMD Athlon Gold 7220U","AMD Ryzen 3 2200U","AMD Ryzen 3 2300U","AMD Ryzen 3 3200U","AMD Ryzen 3 3300U","AMD Ryzen 3 3250U","AMD Ryzen 3 4300U","AMD Ryzen 3 5300U","AMD Ryzen 3 5425U","AMD Ryzen 3 7320U","AMD Ryzen 3 7330U","AMD Ryzen 3 7335U","AMD Ryzen 3 7440U","AMD Ryzen 5 2500U","AMD Ryzen 5 2600H","AMD Ryzen 5 3500U","AMD Ryzen 5 3550H","AMD Ryzen 5 3580U","AMD Ryzen 5 3750H","AMD Ryzen 5 4500U","AMD Ryzen 5 4600H","AMD Ryzen 5 4600HS","AMD Ryzen 5 4680U","AMD Ryzen 5 5500U","AMD Ryzen 5 5560U","AMD Ryzen 5 5600H","AMD Ryzen 5 5600HS","AMD Ryzen 5 5600U","AMD Ryzen 5 5625U","AMD Ryzen 5 6600H","AMD Ryzen 5 6600HS","AMD Ryzen 5 6600U","AMD Ryzen 5 7530U","AMD Ryzen 5 7535HS","AMD Ryzen 5 7535U","AMD Ryzen 5 7540U","AMD Ryzen 5 7545U","AMD Ryzen 5 7640HS","AMD Ryzen 5 7640U","AMD Ryzen 5 7645HX","AMD Ryzen 5 8540U","AMD Ryzen 5 8640HS","AMD Ryzen 5 8640U","AMD Ryzen 5 8645HS","AMD Ryzen 5 8645H","AMD Ryzen 7 2700U","AMD Ryzen 7 2800H","AMD Ryzen 7 3700U","AMD Ryzen 7 3750H","AMD Ryzen 7 3780U","AMD Ryzen 7 4700U","AMD Ryzen 7 4800H","AMD Ryzen 7 4800HS","AMD Ryzen 7 4800U","AMD Ryzen 7 4980U","AMD Ryzen 7 5700U","AMD Ryzen 7 5800H","AMD Ryzen 7 5800HS","AMD Ryzen 7 5800U","AMD Ryzen 7 5825U","AMD Ryzen 7 6800H","AMD Ryzen 7 6800HS","AMD Ryzen 7 6800U","AMD Ryzen 7 7730U","AMD Ryzen 7 7735HS","AMD Ryzen 7 7735U","AMD Ryzen 7 7745HX","AMD Ryzen 7 7840HS","AMD Ryzen 7 7840U","AMD Ryzen 7 8840HS","AMD Ryzen 7 8840U","AMD Ryzen 7 8845HS","AMD Ryzen 7 8845H","AMD Ryzen 9 4900H","AMD Ryzen 9 4900HS","AMD Ryzen 9 5900H","AMD Ryzen 9 5900HS","AMD Ryzen 9 5900HX","AMD Ryzen 9 5980HS","AMD Ryzen 9 5980HX","AMD Ryzen 9 6900H","AMD Ryzen 9 6900HS","AMD Ryzen 9 6900HX","AMD Ryzen 9 6980HS","AMD Ryzen 9 6980HX","AMD Ryzen 9 7845HX","AMD Ryzen 9 7940H","AMD Ryzen 9 7940HS","AMD Ryzen 9 7945HX","AMD Ryzen 9 7945HX3D","AMD Ryzen 9 8940H","AMD Ryzen 9 8945H","AMD Ryzen 9 8945HS","AMD Ryzen AI 5 340","AMD Ryzen AI 7 350","AMD Ryzen AI 9 365","AMD Ryzen AI 9 HX 370","AMD Ryzen AI 9 HX 375"],
-Apple:["Apple M1","Apple M1 Pro","Apple M1 Max","Apple M1 Ultra","Apple M2","Apple M2 Pro","Apple M2 Max","Apple M2 Ultra","Apple M3","Apple M3 Pro","Apple M3 Max","Apple M3 Ultra","Apple M4","Apple M4 Pro","Apple M4 Max","Apple M5","Apple M5 Pro","Apple M5 Max"]},
+Intel:S("Intel Atom x5-Z8350|Intel Atom x5-Z8500|Intel Atom x7-Z8700|Intel Celeron N2805|Intel Celeron N2830|Intel Celeron N2840|Intel Celeron N2940|Intel Celeron N3050|Intel Celeron N3060|Intel Celeron N3150|Intel Celeron N3160|Intel Celeron N3350|Intel Celeron N3450|Intel Celeron N4000|Intel Celeron N4020|Intel Celeron N4100|Intel Celeron N4120|Intel Celeron N4500|Intel Celeron N4505|Intel Celeron N5100|Intel Celeron N5105|Intel Celeron N6000|Intel Celeron 3205U|Intel Celeron 3215U|Intel Celeron 3855U|Intel Celeron 3865U|Intel Celeron 3965U|Intel Celeron 4205U|Intel Celeron 5205U|Intel Celeron 6305|Intel Pentium N3530|Intel Pentium N3540|Intel Pentium N3700|Intel Pentium N3710|Intel Pentium N4200|Intel Pentium Silver N5000|Intel Pentium Silver N5030|Intel Pentium Silver N6000|Intel Pentium Gold 4415U|Intel Pentium Gold 4417U|Intel Pentium Gold 5405U|Intel Pentium Gold 6405U|Intel Pentium Gold 7505|Intel Pentium Gold 8505|Intel Processor N50|Intel Processor N95|Intel Processor N97|Intel Processor N100|Intel Processor N200|Intel Processor U300|Intel Processor U300E|Intel Core M3-6Y30|Intel Core M3-7Y30|Intel Core M5-6Y54|Intel Core M7-6Y75|Intel Core i3-3110M|Intel Core i3-3217U|Intel Core i3-4005U|Intel Core i3-4010U|Intel Core i3-4025U|Intel Core i3-4030U|Intel Core i3-5005U|Intel Core i3-5010U|Intel Core i3-5015U|Intel Core i3-5020U|Intel Core i3-6006U|Intel Core i3-6060U|Intel Core i3-6098P|Intel Core i3-6100U|Intel Core i3-6157U|Intel Core i3-7020U|Intel Core i3-7100U|Intel Core i3-7130U|Intel Core i3-8130U|Intel Core i3-8145U|Intel Core i3-1005G1|Intel Core i3-1005G2|Intel Core i3-10110U|Intel Core i3-1115G4|Intel Core i3-1115G4E|Intel Core i3-1125G4|Intel Core i3-1215U|Intel Core i3-1305U|Intel Core i3-1315U|Intel Core 3 100U|Intel Core 3 100UL|Intel Core 5 120U|Intel Core 5 120UL|Intel Core i5-3210M|Intel Core i5-3317U|Intel Core i5-3337U|Intel Core i5-4200M|Intel Core i5-4200U|Intel Core i5-4210M|Intel Core i5-4210U|Intel Core i5-4300M|Intel Core i5-4300U|Intel Core i5-4310M|Intel Core i5-4310U|Intel Core i5-5200U|Intel Core i5-5250U|Intel Core i5-5257U|Intel Core i5-5287U|Intel Core i5-5300U|Intel Core i5-5350U|Intel Core i5-6200U|Intel Core i5-6260U|Intel Core i5-6267U|Intel Core i5-6287U|Intel Core i5-6300U|Intel Core i5-6300HQ|Intel Core i5-6360U|Intel Core i5-6440HQ|Intel Core i5-7200U|Intel Core i5-7260U|Intel Core i5-7267U|Intel Core i5-7287U|Intel Core i5-7300U|Intel Core i5-7300HQ|Intel Core i5-7360U|Intel Core i5-7440HQ|Intel Core i5-8250U|Intel Core i5-8265U|Intel Core i5-8269U|Intel Core i5-8279U|Intel Core i5-8289U|Intel Core i5-8300H|Intel Core i5-8310U|Intel Core i5-8350U|Intel Core i5-8400H|Intel Core i5-9300H|Intel Core i5-9300HF|Intel Core i5-10210U|Intel Core i5-10210Y|Intel Core i5-10300H|Intel Core i5-10310U|Intel Core i5-1035G1|Intel Core i5-1035G4|Intel Core i5-1035G7|Intel Core i5-1038NG7|Intel Core i5-10400H|Intel Core i5-10500H|Intel Core i5-11300H|Intel Core i5-11320H|Intel Core i5-1135G7|Intel Core i5-11400H|Intel Core i5-1155G7|Intel Core i5-1235U|Intel Core i5-1240P|Intel Core i5-12450H|Intel Core i5-12450HX|Intel Core i5-12500H|Intel Core i5-1250P|Intel Core i5-12600H|Intel Core i5-12600HX|Intel Core i5-1334U|Intel Core i5-1335U|Intel Core i5-1340P|Intel Core i5-13420H|Intel Core i5-13450HX|Intel Core i5-13500H|Intel Core i5-13500HX|Intel Core i5-13600H|Intel Core i5-13600HX|Intel Core i5-14450HX|Intel Core i5-14500HX|Intel Core i7-3517U|Intel Core i7-3537U|Intel Core i7-3610QM|Intel Core i7-3630QM|Intel Core i7-3632QM|Intel Core i7-4500U|Intel Core i7-4510U|Intel Core i7-4600M|Intel Core i7-4600U|Intel Core i7-4610M|Intel Core i7-4700HQ|Intel Core i7-4700MQ|Intel Core i7-4710HQ|Intel Core i7-4710MQ|Intel Core i7-4720HQ|Intel Core i7-4800MQ|Intel Core i7-4810MQ|Intel Core i7-4900MQ|Intel Core i7-5500U|Intel Core i7-5550U|Intel Core i7-5557U|Intel Core i7-5575R|Intel Core i7-5600U|Intel Core i7-5650U|Intel Core i7-5700HQ|Intel Core i7-5750HQ|Intel Core i7-5850HQ|Intel Core i7-6500U|Intel Core i7-6560U|Intel Core i7-6567U|Intel Core i7-6600U|Intel Core i7-6600HQ|Intel Core i7-6650U|Intel Core i7-6700HQ|Intel Core i7-6770HQ|Intel Core i7-6820HQ|Intel Core i7-6920HQ|Intel Core i7-7500U|Intel Core i7-7560U|Intel Core i7-7567U|Intel Core i7-7600U|Intel Core i7-7660U|Intel Core i7-7700HQ|Intel Core i7-7820HQ|Intel Core i7-7920HQ|Intel Core i7-8550U|Intel Core i7-8565U|Intel Core i7-8569U|Intel Core i7-8570U|Intel Core i7-8589U|Intel Core i7-8665U|Intel Core i7-8750H|Intel Core i7-8850H|Intel Core i7-9750H|Intel Core i7-9750HF|Intel Core i7-9850H|Intel Core i7-10510U|Intel Core i7-10510Y|Intel Core i7-1065G7|Intel Core i7-1068NG7|Intel Core i7-10710U|Intel Core i7-10750H|Intel Core i7-10850H|Intel Core i7-10870H|Intel Core i7-10875H|Intel Core i7-11370H|Intel Core i7-11375H|Intel Core i7-1165G7|Intel Core i7-11800H|Intel Core i7-11850H|Intel Core i7-1195G7|Intel Core i7-1255U|Intel Core i7-1260P|Intel Core i7-12650H|Intel Core i7-12650HX|Intel Core i7-12700H|Intel Core i7-12800H|Intel Core i7-12800HX|Intel Core i7-12850HX|Intel Core i7-1355U|Intel Core i7-1360P|Intel Core i7-13650HX|Intel Core i7-13700H|Intel Core i7-13700HX|Intel Core i7-13800H|Intel Core i7-14650HX|Intel Core i7-14700HX|Intel Core i9-8950HK|Intel Core i9-9880H|Intel Core i9-9980HK|Intel Core i9-10885H|Intel Core i9-10980HK|Intel Core i9-11900H|Intel Core i9-11950H|Intel Core i9-11980HK|Intel Core i9-12900H|Intel Core i9-12900HK|Intel Core i9-12950HX|Intel Core i9-13900H|Intel Core i9-13900HK|Intel Core i9-13900HX|Intel Core i9-13950HX|Intel Core i9-13980HX|Intel Core i9-14900HX|Intel Core Ultra 5 125H|Intel Core Ultra 5 125U|Intel Core Ultra 5 134U|Intel Core Ultra 5 135H|Intel Core Ultra 5 135U|Intel Core Ultra 5 226V|Intel Core Ultra 5 228V|Intel Core Ultra 5 236V|Intel Core Ultra 5 238V|Intel Core Ultra 7 155H|Intel Core Ultra 7 155U|Intel Core Ultra 7 164U|Intel Core Ultra 7 165H|Intel Core Ultra 7 165U|Intel Core Ultra 7 256V|Intel Core Ultra 7 258V|Intel Core Ultra 7 265H|Intel Core Ultra 7 268V|Intel Core Ultra 9 185H|Intel Core Ultra 9 275HX|Intel Core Ultra 9 285H|Intel Core Ultra 9 285HX|Intel Xeon E-2176M|Intel Xeon E-2186M|Intel Xeon E-2276M|Intel Xeon E-2286M|Intel Xeon W-10855M|Intel Xeon W-10885M|Intel Xeon W-11855M|Intel Xeon W-11955M"),
+AMD:S("AMD E1-2100|AMD E1-2500|AMD E1-6010|AMD E1-7010|AMD E2-2000|AMD E2-3000|AMD E2-3800|AMD E2-6110|AMD E2-7110|AMD E2-9000|AMD E2-9000e|AMD A4-3300M|AMD A4-5000|AMD A4-6210|AMD A4-7210|AMD A4-9120|AMD A4-9120C|AMD A4-9125|AMD A4-9220|AMD A4-9225|AMD A6-3400M|AMD A6-4400M|AMD A6-5200|AMD A6-6310|AMD A6-7310|AMD A6-9220|AMD A6-9220C|AMD A6-9225|AMD A6-9500|AMD A6-9500E|AMD A8-3500M|AMD A8-4500M|AMD A8-6410|AMD A8-7410|AMD A8-8600P|AMD A8-8700P|AMD A8-9600|AMD A9-9410|AMD A9-9420|AMD A9-9425|AMD A10-4600M|AMD A10-5750M|AMD A10-7300|AMD A10-8700P|AMD A10-9600P|AMD A10-9620P|AMD A12-9700P|AMD A12-9720P|AMD Athlon Silver 3050U|AMD Athlon Silver 3050e|AMD Athlon Gold 3150U|AMD Athlon Gold 3150C|AMD Athlon Gold 7220U|AMD Ryzen 3 2200U|AMD Ryzen 3 2300U|AMD Ryzen 3 3200U|AMD Ryzen 3 3300U|AMD Ryzen 3 3250U|AMD Ryzen 3 4300U|AMD Ryzen 3 5300U|AMD Ryzen 3 5425U|AMD Ryzen 3 7320U|AMD Ryzen 3 7330U|AMD Ryzen 3 7335U|AMD Ryzen 3 7440U|AMD Ryzen 5 2500U|AMD Ryzen 5 2600H|AMD Ryzen 5 3500U|AMD Ryzen 5 3550H|AMD Ryzen 5 3580U|AMD Ryzen 5 3750H|AMD Ryzen 5 4500U|AMD Ryzen 5 4600H|AMD Ryzen 5 4600HS|AMD Ryzen 5 4680U|AMD Ryzen 5 5500U|AMD Ryzen 5 5560U|AMD Ryzen 5 5600H|AMD Ryzen 5 5600HS|AMD Ryzen 5 5600U|AMD Ryzen 5 5625U|AMD Ryzen 5 6600H|AMD Ryzen 5 6600HS|AMD Ryzen 5 6600U|AMD Ryzen 5 7530U|AMD Ryzen 5 7535HS|AMD Ryzen 5 7535U|AMD Ryzen 5 7540U|AMD Ryzen 5 7545U|AMD Ryzen 5 7640HS|AMD Ryzen 5 7640U|AMD Ryzen 5 7645HX|AMD Ryzen 5 8540U|AMD Ryzen 5 8640HS|AMD Ryzen 5 8640U|AMD Ryzen 5 8645HS|AMD Ryzen 5 8645H|AMD Ryzen 7 2700U|AMD Ryzen 7 2800H|AMD Ryzen 7 3700U|AMD Ryzen 7 3750H|AMD Ryzen 7 3780U|AMD Ryzen 7 4700U|AMD Ryzen 7 4800H|AMD Ryzen 7 4800HS|AMD Ryzen 7 4800U|AMD Ryzen 7 4980U|AMD Ryzen 7 5700U|AMD Ryzen 7 5800H|AMD Ryzen 7 5800HS|AMD Ryzen 7 5800U|AMD Ryzen 7 5825U|AMD Ryzen 7 6800H|AMD Ryzen 7 6800HS|AMD Ryzen 7 6800U|AMD Ryzen 7 7730U|AMD Ryzen 7 7735HS|AMD Ryzen 7 7735U|AMD Ryzen 7 7745HX|AMD Ryzen 7 7840HS|AMD Ryzen 7 7840U|AMD Ryzen 7 8840HS|AMD Ryzen 7 8840U|AMD Ryzen 7 8845HS|AMD Ryzen 7 8845H|AMD Ryzen 9 4900H|AMD Ryzen 9 4900HS|AMD Ryzen 9 5900H|AMD Ryzen 9 5900HS|AMD Ryzen 9 5900HX|AMD Ryzen 9 5980HS|AMD Ryzen 9 5980HX|AMD Ryzen 9 6900H|AMD Ryzen 9 6900HS|AMD Ryzen 9 6900HX|AMD Ryzen 9 6980HS|AMD Ryzen 9 6980HX|AMD Ryzen 9 7845HX|AMD Ryzen 9 7940H|AMD Ryzen 9 7940HS|AMD Ryzen 9 7945HX|AMD Ryzen 9 7945HX3D|AMD Ryzen 9 8940H|AMD Ryzen 9 8945H|AMD Ryzen 9 8945HS|AMD Ryzen AI 5 340|AMD Ryzen AI 7 350|AMD Ryzen AI 9 365|AMD Ryzen AI 9 HX 370|AMD Ryzen AI 9 HX 375"),
+Apple:S("Apple M1|Apple M1 Pro|Apple M1 Max|Apple M1 Ultra|Apple M2|Apple M2 Pro|Apple M2 Max|Apple M2 Ultra|Apple M3|Apple M3 Pro|Apple M3 Max|Apple M3 Ultra|Apple M4|Apple M4 Pro|Apple M4 Max|Apple M5|Apple M5 Pro|Apple M5 Max")},
 "PC de escritorio":{
-Intel:["Intel Pentium 4","Intel Pentium D","Intel Pentium Dual-Core E2140","Intel Pentium Dual-Core E2180","Intel Pentium Dual-Core E2200","Intel Pentium Dual-Core E5200","Intel Pentium Dual-Core E5300","Intel Pentium Dual-Core E5400","Intel Pentium Dual-Core E6300","Intel Pentium Dual-Core E6500","Intel Pentium Dual-Core E6600","Intel Pentium Dual-Core E6700","Intel Celeron D","Intel Celeron E1200","Intel Celeron E1400","Intel Celeron E1500","Intel Celeron E1600","Intel Celeron E3200","Intel Celeron E3300","Intel Celeron E3400","Intel Celeron E3500","Intel Celeron G1610","Intel Celeron G1620","Intel Celeron G1630","Intel Celeron G1820","Intel Celeron G1830","Intel Celeron G1840","Intel Celeron G1850","Intel Celeron G3900","Intel Celeron G3920","Intel Celeron G3930","Intel Celeron G3950","Intel Celeron G4900","Intel Celeron G4920","Intel Celeron G4930","Intel Celeron G4950","Intel Celeron G5900","Intel Celeron G5905","Intel Celeron G5920","Intel Celeron G5925","Intel Celeron G6900","Intel Celeron G6900T","Intel Pentium G620","Intel Pentium G630","Intel Pentium G640","Intel Pentium G645","Intel Pentium G840","Intel Pentium G850","Intel Pentium G860","Intel Pentium G870","Intel Pentium G2010","Intel Pentium G2020","Intel Pentium G2030","Intel Pentium G2120","Intel Pentium G2130","Intel Pentium G2140","Intel Pentium G3220","Intel Pentium G3240","Intel Pentium G3250","Intel Pentium G3258","Intel Pentium G3260","Intel Pentium G3420","Intel Pentium G3440","Intel Pentium G3450","Intel Pentium G3460","Intel Pentium G4400","Intel Pentium G4400T","Intel Pentium G4500","Intel Pentium G4500T","Intel Pentium G4520","Intel Pentium G4560","Intel Pentium G4560T","Intel Pentium G4600","Intel Pentium G4600T","Intel Pentium G4620","Intel Pentium Gold G5400","Intel Pentium Gold G5400T","Intel Pentium Gold G5420","Intel Pentium Gold G5500","Intel Pentium Gold G5500T","Intel Pentium Gold G5550","Intel Pentium Gold G5600","Intel Pentium Gold G5620","Intel Pentium Gold G6400","Intel Pentium Gold G6400T","Intel Pentium Gold G6405","Intel Pentium Gold G6500","Intel Pentium Gold G6505","Intel Pentium Gold G6600","Intel Pentium Gold G6605","Intel Pentium Gold G7400","Intel Pentium Gold G7400T","Intel Pentium Gold G7405","Intel Pentium Gold G7505","Intel Core 2 Duo E4300","Intel Core 2 Duo E4400","Intel Core 2 Duo E4500","Intel Core 2 Duo E4600","Intel Core 2 Duo E4700","Intel Core 2 Duo E6300","Intel Core 2 Duo E6320","Intel Core 2 Duo E6400","Intel Core 2 Duo E6420","Intel Core 2 Duo E6550","Intel Core 2 Duo E6600","Intel Core 2 Duo E6700","Intel Core 2 Duo E6750","Intel Core 2 Duo E6850","Intel Core 2 Duo E7200","Intel Core 2 Duo E7300","Intel Core 2 Duo E7400","Intel Core 2 Duo E7500","Intel Core 2 Duo E7600","Intel Core 2 Duo E8200","Intel Core 2 Duo E8300","Intel Core 2 Duo E8400","Intel Core 2 Duo E8500","Intel Core 2 Duo E8600","Intel Core 2 Quad Q6600","Intel Core 2 Quad Q6700","Intel Core 2 Quad Q8200","Intel Core 2 Quad Q8300","Intel Core 2 Quad Q8400","Intel Core 2 Quad Q9300","Intel Core 2 Quad Q9400","Intel Core 2 Quad Q9450","Intel Core 2 Quad Q9500","Intel Core 2 Quad Q9505","Intel Core 2 Quad Q9550","Intel Core 2 Quad Q9650","Intel Core 2 Extreme QX9650","Intel Core 2 Extreme QX9770","Intel Core i3-530","Intel Core i3-540","Intel Core i3-550","Intel Core i3-560","Intel Core i3-2100","Intel Core i3-2105","Intel Core i3-2120","Intel Core i3-2125","Intel Core i3-2130","Intel Core i3-3220","Intel Core i3-3225","Intel Core i3-3240","Intel Core i3-3250","Intel Core i3-4130","Intel Core i3-4150","Intel Core i3-4160","Intel Core i3-4170","Intel Core i3-4330","Intel Core i3-4340","Intel Core i3-4350","Intel Core i3-4360","Intel Core i3-4370","Intel Core i3-6098P","Intel Core i3-6100","Intel Core i3-6100T","Intel Core i3-6300","Intel Core i3-6300T","Intel Core i3-6320","Intel Core i3-7100","Intel Core i3-7100T","Intel Core i3-7300","Intel Core i3-7300T","Intel Core i3-7320","Intel Core i3-7350K","Intel Core i3-8100","Intel Core i3-8100T","Intel Core i3-8300","Intel Core i3-8300T","Intel Core i3-8350K","Intel Core i3-9100","Intel Core i3-9100F","Intel Core i3-9100T","Intel Core i3-9300","Intel Core i3-9300T","Intel Core i3-9320","Intel Core i3-9350K","Intel Core i3-9350KF","Intel Core i3-10100","Intel Core i3-10100F","Intel Core i3-10100T","Intel Core i3-10105","Intel Core i3-10105F","Intel Core i3-10300","Intel Core i3-10305","Intel Core i3-10320","Intel Core i3-10325","Intel Core i3-11100","Intel Core i3-11100T","Intel Core i3-12100","Intel Core i3-12100F","Intel Core i3-12100T","Intel Core i3-12300","Intel Core i3-12300T","Intel Core i3-13100","Intel Core i3-13100F","Intel Core i3-13100T","Intel Core i3-14100","Intel Core i3-14100F","Intel Core i3-14100T","Intel Core i5-650","Intel Core i5-655K","Intel Core i5-660","Intel Core i5-661","Intel Core i5-670","Intel Core i5-680","Intel Core i5-2300","Intel Core i5-2310","Intel Core i5-2320","Intel Core i5-2380P","Intel Core i5-2400","Intel Core i5-2405S","Intel Core i5-2450P","Intel Core i5-2500","Intel Core i5-2500K","Intel Core i5-2500S","Intel Core i5-2500T","Intel Core i5-2550K","Intel Core i5-3330","Intel Core i5-3330S","Intel Core i5-3340","Intel Core i5-3350P","Intel Core i5-3450","Intel Core i5-3450S","Intel Core i5-3470","Intel Core i5-3470S","Intel Core i5-3475S","Intel Core i5-3550","Intel Core i5-3550S","Intel Core i5-3570","Intel Core i5-3570K","Intel Core i5-3570S","Intel Core i5-3570T","Intel Core i5-4430","Intel Core i5-4430S","Intel Core i5-4440","Intel Core i5-4440S","Intel Core i5-4460","Intel Core i5-4460S","Intel Core i5-4460T","Intel Core i5-4570","Intel Core i5-4570S","Intel Core i5-4570T","Intel Core i5-4590","Intel Core i5-4590S","Intel Core i5-4590T","Intel Core i5-4670","Intel Core i5-4670K","Intel Core i5-4670S","Intel Core i5-4670T","Intel Core i5-4690","Intel Core i5-4690K","Intel Core i5-4690S","Intel Core i5-4690T","Intel Core i5-5675C","Intel Core i5-6400","Intel Core i5-6400T","Intel Core i5-6402P","Intel Core i5-6410","Intel Core i5-6420P","Intel Core i5-6440EQ","Intel Core i5-6442EQ","Intel Core i5-6500","Intel Core i5-6500T","Intel Core i5-6600","Intel Core i5-6600K","Intel Core i5-6600T","Intel Core i5-7400","Intel Core i5-7400T","Intel Core i5-7440EQ","Intel Core i5-7442EQ","Intel Core i5-7500","Intel Core i5-7500T","Intel Core i5-7600","Intel Core i5-7600K","Intel Core i5-7600T","Intel Core i5-7640K","Intel Core i5-8400","Intel Core i5-8400T","Intel Core i5-8500","Intel Core i5-8500B","Intel Core i5-8500T","Intel Core i5-8600","Intel Core i5-8600K","Intel Core i5-8600T","Intel Core i5-9400","Intel Core i5-9400F","Intel Core i5-9400T","Intel Core i5-9500","Intel Core i5-9500F","Intel Core i5-9500T","Intel Core i5-9600","Intel Core i5-9600K","Intel Core i5-9600KF","Intel Core i5-9600T","Intel Core i5-10400","Intel Core i5-10400F","Intel Core i5-10400T","Intel Core i5-10500","Intel Core i5-10500T","Intel Core i5-10600","Intel Core i5-10600K","Intel Core i5-10600KF","Intel Core i5-10600T","Intel Core i5-11400","Intel Core i5-11400F","Intel Core i5-11400T","Intel Core i5-11500","Intel Core i5-11500T","Intel Core i5-11600","Intel Core i5-11600K","Intel Core i5-11600KF","Intel Core i5-11600T","Intel Core i5-12400","Intel Core i5-12400F","Intel Core i5-12400T","Intel Core i5-12500","Intel Core i5-12500T","Intel Core i5-12600","Intel Core i5-12600K","Intel Core i5-12600KF","Intel Core i5-12600T","Intel Core i5-13400","Intel Core i5-13400F","Intel Core i5-13400T","Intel Core i5-13500","Intel Core i5-13500T","Intel Core i5-13600","Intel Core i5-13600K","Intel Core i5-13600KF","Intel Core i5-13600T","Intel Core i5-14400","Intel Core i5-14400F","Intel Core i5-14400T","Intel Core i5-14500","Intel Core i5-14500T","Intel Core i5-14600","Intel Core i5-14600K","Intel Core i5-14600KF","Intel Core i5-14600T","Intel Core i7-860","Intel Core i7-870","Intel Core i7-875K","Intel Core i7-880","Intel Core i7-920","Intel Core i7-930","Intel Core i7-940","Intel Core i7-950","Intel Core i7-960","Intel Core i7-965 Extreme","Intel Core i7-970","Intel Core i7-975 Extreme","Intel Core i7-980","Intel Core i7-980X","Intel Core i7-990X","Intel Core i7-2600","Intel Core i7-2600K","Intel Core i7-2600S","Intel Core i7-2700K","Intel Core i7-3820","Intel Core i7-3930K","Intel Core i7-3960X","Intel Core i7-3970X","Intel Core i7-3770","Intel Core i7-3770K","Intel Core i7-3770S","Intel Core i7-3770T","Intel Core i7-4770","Intel Core i7-4770K","Intel Core i7-4770S","Intel Core i7-4770T","Intel Core i7-4790","Intel Core i7-4790K","Intel Core i7-4790S","Intel Core i7-4790T","Intel Core i7-4820K","Intel Core i7-4930K","Intel Core i7-4960X","Intel Core i7-5775C","Intel Core i7-5820K","Intel Core i7-5930K","Intel Core i7-5960X","Intel Core i7-6700","Intel Core i7-6700K","Intel Core i7-6700T","Intel Core i7-6800K","Intel Core i7-6850K","Intel Core i7-6900K","Intel Core i7-6950X","Intel Core i7-7700","Intel Core i7-7700K","Intel Core i7-7700T","Intel Core i7-7740X","Intel Core i7-7800X","Intel Core i7-7820X","Intel Core i7-7900X","Intel Core i7-7920X","Intel Core i7-7940X","Intel Core i7-7960X","Intel Core i7-7980XE","Intel Core i7-8086K","Intel Core i7-8700","Intel Core i7-8700K","Intel Core i7-8700T","Intel Core i7-9700","Intel Core i7-9700F","Intel Core i7-9700K","Intel Core i7-9700KF","Intel Core i7-9700T","Intel Core i7-9800X","Intel Core i7-10700","Intel Core i7-10700F","Intel Core i7-10700K","Intel Core i7-10700KF","Intel Core i7-10700T","Intel Core i7-11700","Intel Core i7-11700F","Intel Core i7-11700K","Intel Core i7-11700KF","Intel Core i7-11700T","Intel Core i7-12700","Intel Core i7-12700F","Intel Core i7-12700K","Intel Core i7-12700KF","Intel Core i7-12700T","Intel Core i7-13700","Intel Core i7-13700F","Intel Core i7-13700K","Intel Core i7-13700KF","Intel Core i7-13700T","Intel Core i7-14700","Intel Core i7-14700F","Intel Core i7-14700K","Intel Core i7-14700KF","Intel Core i7-14700T","Intel Core i9-7900X","Intel Core i9-7920X","Intel Core i9-7940X","Intel Core i9-7960X","Intel Core i9-7980XE","Intel Core i9-9900","Intel Core i9-9900K","Intel Core i9-9900KF","Intel Core i9-9900KS","Intel Core i9-9900T","Intel Core i9-9920X","Intel Core i9-9940X","Intel Core i9-9960X","Intel Core i9-9980XE","Intel Core i9-10900","Intel Core i9-10900F","Intel Core i9-10900K","Intel Core i9-10900KF","Intel Core i9-10900T","Intel Core i9-10920X","Intel Core i9-10940X","Intel Core i9-10980XE","Intel Core i9-11900","Intel Core i9-11900F","Intel Core i9-11900K","Intel Core i9-11900KF","Intel Core i9-11900T","Intel Core i9-12900","Intel Core i9-12900F","Intel Core i9-12900K","Intel Core i9-12900KF","Intel Core i9-12900KS","Intel Core i9-12900T","Intel Core i9-13900","Intel Core i9-13900F","Intel Core i9-13900K","Intel Core i9-13900KF","Intel Core i9-13900KS","Intel Core i9-13900T","Intel Core i9-14900","Intel Core i9-14900F","Intel Core i9-14900K","Intel Core i9-14900KF","Intel Core i9-14900KS","Intel Core i9-14900T","Intel Core Ultra 5 225","Intel Core Ultra 5 225F","Intel Core Ultra 5 235","Intel Core Ultra 5 245K","Intel Core Ultra 5 245KF","Intel Core Ultra 7 265","Intel Core Ultra 7 265F","Intel Core Ultra 7 265K","Intel Core Ultra 7 265KF","Intel Core Ultra 9 285","Intel Core Ultra 9 285K"],
-AMD:["AMD Sempron 140","AMD Sempron 145","AMD Athlon 64 X2","AMD Athlon II X2 240","AMD Athlon II X2 245","AMD Athlon II X2 250","AMD Athlon II X2 255","AMD Athlon II X3 425","AMD Athlon II X3 435","AMD Athlon II X3 440","AMD Athlon II X3 445","AMD Athlon II X3 450","AMD Athlon II X4 620","AMD Athlon II X4 630","AMD Athlon II X4 635","AMD Athlon II X4 640","AMD Athlon II X4 645","AMD Athlon II X4 651","AMD Phenom II X2 545","AMD Phenom II X2 550","AMD Phenom II X2 555","AMD Phenom II X2 560","AMD Phenom II X2 565","AMD Phenom II X2 570","AMD Phenom II X3 710","AMD Phenom II X3 720","AMD Phenom II X4 810","AMD Phenom II X4 820","AMD Phenom II X4 830","AMD Phenom II X4 840","AMD Phenom II X4 925","AMD Phenom II X4 940","AMD Phenom II X4 945","AMD Phenom II X4 955","AMD Phenom II X4 960T","AMD Phenom II X4 965","AMD Phenom II X4 970","AMD Phenom II X4 975","AMD Phenom II X4 980","AMD Phenom II X6 1035T","AMD Phenom II X6 1045T","AMD Phenom II X6 1055T","AMD Phenom II X6 1075T","AMD Phenom II X6 1090T","AMD Phenom II X6 1100T","AMD A4-3300","AMD A4-3400","AMD A4-3420","AMD A4-4000","AMD A4-4020","AMD A4-5300","AMD A4-6300","AMD A4-7300","AMD A4-8350","AMD A4-9500","AMD A6-3500","AMD A6-3600","AMD A6-3620","AMD A6-3650","AMD A6-3670K","AMD A6-5400K","AMD A6-6400K","AMD A6-7400K","AMD A6-7470K","AMD A6-7480","AMD A6-9500","AMD A6-9500E","AMD A8-3800","AMD A8-3820","AMD A8-3850","AMD A8-3870K","AMD A8-5500","AMD A8-5600K","AMD A8-6500","AMD A8-6600K","AMD A8-7600","AMD A8-7650K","AMD A8-7670K","AMD A8-7680","AMD A8-9600","AMD A10-5700","AMD A10-5800K","AMD A10-6700","AMD A10-6800K","AMD A10-7700K","AMD A10-7800","AMD A10-7850K","AMD A10-7860K","AMD A10-7870K","AMD A10-7890K","AMD A10-9700","AMD A10-9700E","AMD A12-9800","AMD A12-9800E","AMD Athlon 200GE","AMD Athlon 220GE","AMD Athlon 240GE","AMD Athlon 3000G","AMD Athlon 300GE","AMD Athlon 320GE","AMD Athlon X2 340","AMD Athlon X2 350","AMD Athlon X2 370K","AMD Athlon X4 740","AMD Athlon X4 750K","AMD Athlon X4 760K","AMD Athlon X4 840","AMD Athlon X4 845","AMD Athlon X4 860K","AMD Athlon X4 870K","AMD Athlon X4 880K","AMD Athlon X4 940","AMD Athlon X4 950","AMD FX-4100","AMD FX-4130","AMD FX-4170","AMD FX-4200","AMD FX-4300","AMD FX-4320","AMD FX-4350","AMD FX-6100","AMD FX-6120","AMD FX-6200","AMD FX-6300","AMD FX-6330","AMD FX-6350","AMD FX-8100","AMD FX-8120","AMD FX-8140","AMD FX-8150","AMD FX-8300","AMD FX-8310","AMD FX-8320","AMD FX-8320E","AMD FX-8350","AMD FX-8370","AMD FX-8370E","AMD FX-9370","AMD FX-9590","AMD Ryzen 3 1200","AMD Ryzen 3 1200 AF","AMD Ryzen 3 1300X","AMD Ryzen 3 2200G","AMD Ryzen 3 3100","AMD Ryzen 3 3200G","AMD Ryzen 3 3300X","AMD Ryzen 3 4100","AMD Ryzen 3 4300G","AMD Ryzen 3 4300GE","AMD Ryzen 3 5300G","AMD Ryzen 3 5300GE","AMD Ryzen 5 1400","AMD Ryzen 5 1500X","AMD Ryzen 5 1600","AMD Ryzen 5 1600 AF","AMD Ryzen 5 1600X","AMD Ryzen 5 2400G","AMD Ryzen 5 2400GE","AMD Ryzen 5 2600","AMD Ryzen 5 2600E","AMD Ryzen 5 2600X","AMD Ryzen 5 3400G","AMD Ryzen 5 3400GE","AMD Ryzen 5 3500","AMD Ryzen 5 3500X","AMD Ryzen 5 3600","AMD Ryzen 5 3600X","AMD Ryzen 5 3600XT","AMD Ryzen 5 4500","AMD Ryzen 5 4600G","AMD Ryzen 5 4600GE","AMD Ryzen 5 4650G","AMD Ryzen 5 4650GE","AMD Ryzen 5 5500","AMD Ryzen 5 5500GT","AMD Ryzen 5 5600","AMD Ryzen 5 5600E","AMD Ryzen 5 5600G","AMD Ryzen 5 5600GE","AMD Ryzen 5 5600GT","AMD Ryzen 5 5600X","AMD Ryzen 5 5600XT","AMD Ryzen 5 7500F","AMD Ryzen 5 7600","AMD Ryzen 5 7600X","AMD Ryzen 5 8500G","AMD Ryzen 5 8500GE","AMD Ryzen 5 8600G","AMD Ryzen 5 8600GE","AMD Ryzen 5 9600","AMD Ryzen 5 9600X","AMD Ryzen 7 1700","AMD Ryzen 7 1700X","AMD Ryzen 7 1800X","AMD Ryzen 7 2700","AMD Ryzen 7 2700E","AMD Ryzen 7 2700X","AMD Ryzen 7 3700X","AMD Ryzen 7 3800X","AMD Ryzen 7 3800XT","AMD Ryzen 7 4700G","AMD Ryzen 7 4750G","AMD Ryzen 7 4750GE","AMD Ryzen 7 5700","AMD Ryzen 7 5700G","AMD Ryzen 7 5700GE","AMD Ryzen 7 5700X","AMD Ryzen 7 5700X3D","AMD Ryzen 7 5800","AMD Ryzen 7 5800X","AMD Ryzen 7 5800X3D","AMD Ryzen 7 5800XT","AMD Ryzen 7 7700","AMD Ryzen 7 7700X","AMD Ryzen 7 7800X3D","AMD Ryzen 7 8700F","AMD Ryzen 7 8700G","AMD Ryzen 7 8700GE","AMD Ryzen 7 9700X","AMD Ryzen 7 9800X3D","AMD Ryzen 9 3900","AMD Ryzen 9 3900X","AMD Ryzen 9 3900XT","AMD Ryzen 9 3950X","AMD Ryzen 9 5900","AMD Ryzen 9 5900X","AMD Ryzen 9 5900XT","AMD Ryzen 9 5950X","AMD Ryzen 9 7900","AMD Ryzen 9 7900X","AMD Ryzen 9 7900X3D","AMD Ryzen 9 7950X","AMD Ryzen 9 7950X3D","AMD Ryzen 9 9900X","AMD Ryzen 9 9900X3D","AMD Ryzen 9 9950X","AMD Ryzen 9 9950X3D","AMD Ryzen Threadripper 1900X","AMD Ryzen Threadripper 1920X","AMD Ryzen Threadripper 1950X","AMD Ryzen Threadripper 2920X","AMD Ryzen Threadripper 2950X","AMD Ryzen Threadripper 2970WX","AMD Ryzen Threadripper 2990WX","AMD Ryzen Threadripper 3960X","AMD Ryzen Threadripper 3970X","AMD Ryzen Threadripper 3990X","AMD Ryzen Threadripper PRO 3945WX","AMD Ryzen Threadripper PRO 3955WX","AMD Ryzen Threadripper PRO 3975WX","AMD Ryzen Threadripper PRO 3995WX","AMD Ryzen Threadripper PRO 5945WX","AMD Ryzen Threadripper PRO 5955WX","AMD Ryzen Threadripper PRO 5965WX","AMD Ryzen Threadripper PRO 5975WX","AMD Ryzen Threadripper PRO 5995WX","AMD Ryzen Threadripper 7960X","AMD Ryzen Threadripper 7970X","AMD Ryzen Threadripper 7980X","AMD Ryzen Threadripper PRO 7965WX","AMD Ryzen Threadripper PRO 7975WX","AMD Ryzen Threadripper PRO 7985WX","AMD Ryzen Threadripper PRO 7995WX"],
-Apple:["Apple M1","Apple M1 Pro","Apple M1 Max","Apple M1 Ultra","Apple M2","Apple M2 Pro","Apple M2 Max","Apple M2 Ultra","Apple M3","Apple M3 Pro","Apple M3 Max","Apple M3 Ultra","Apple M4","Apple M4 Pro","Apple M4 Max","Apple M5"]},
+Intel:S("Intel Pentium 4|Intel Pentium D|Intel Pentium Dual-Core E2140|Intel Pentium Dual-Core E2180|Intel Pentium Dual-Core E2200|Intel Pentium Dual-Core E5200|Intel Pentium Dual-Core E5300|Intel Pentium Dual-Core E5400|Intel Pentium Dual-Core E6300|Intel Pentium Dual-Core E6500|Intel Pentium Dual-Core E6600|Intel Pentium Dual-Core E6700|Intel Celeron D|Intel Celeron E1200|Intel Celeron E1400|Intel Celeron E1500|Intel Celeron E1600|Intel Celeron E3200|Intel Celeron E3300|Intel Celeron E3400|Intel Celeron E3500|Intel Celeron G1610|Intel Celeron G1620|Intel Celeron G1630|Intel Celeron G1820|Intel Celeron G1830|Intel Celeron G1840|Intel Celeron G1850|Intel Celeron G3900|Intel Celeron G3920|Intel Celeron G3930|Intel Celeron G3950|Intel Celeron G4900|Intel Celeron G4920|Intel Celeron G4930|Intel Celeron G4950|Intel Celeron G5900|Intel Celeron G5905|Intel Celeron G5920|Intel Celeron G5925|Intel Celeron G6900|Intel Celeron G6900T|Intel Pentium G620|Intel Pentium G630|Intel Pentium G640|Intel Pentium G645|Intel Pentium G840|Intel Pentium G850|Intel Pentium G860|Intel Pentium G870|Intel Pentium G2010|Intel Pentium G2020|Intel Pentium G2030|Intel Pentium G2120|Intel Pentium G2130|Intel Pentium G2140|Intel Pentium G3220|Intel Pentium G3240|Intel Pentium G3250|Intel Pentium G3258|Intel Pentium G3260|Intel Pentium G3420|Intel Pentium G3440|Intel Pentium G3450|Intel Pentium G3460|Intel Pentium G4400|Intel Pentium G4400T|Intel Pentium G4500|Intel Pentium G4500T|Intel Pentium G4520|Intel Pentium G4560|Intel Pentium G4560T|Intel Pentium G4600|Intel Pentium G4600T|Intel Pentium G4620|Intel Pentium Gold G5400|Intel Pentium Gold G5400T|Intel Pentium Gold G5420|Intel Pentium Gold G5500|Intel Pentium Gold G5500T|Intel Pentium Gold G5550|Intel Pentium Gold G5600|Intel Pentium Gold G5620|Intel Pentium Gold G6400|Intel Pentium Gold G6400T|Intel Pentium Gold G6405|Intel Pentium Gold G6500|Intel Pentium Gold G6505|Intel Pentium Gold G6600|Intel Pentium Gold G6605|Intel Pentium Gold G7400|Intel Pentium Gold G7400T|Intel Pentium Gold G7405|Intel Pentium Gold G7505|Intel Core 2 Duo E4300|Intel Core 2 Duo E4400|Intel Core 2 Duo E4500|Intel Core 2 Duo E4600|Intel Core 2 Duo E4700|Intel Core 2 Duo E6300|Intel Core 2 Duo E6320|Intel Core 2 Duo E6400|Intel Core 2 Duo E6420|Intel Core 2 Duo E6550|Intel Core 2 Duo E6600|Intel Core 2 Duo E6700|Intel Core 2 Duo E6750|Intel Core 2 Duo E6850|Intel Core 2 Duo E7200|Intel Core 2 Duo E7300|Intel Core 2 Duo E7400|Intel Core 2 Duo E7500|Intel Core 2 Duo E7600|Intel Core 2 Duo E8200|Intel Core 2 Duo E8300|Intel Core 2 Duo E8400|Intel Core 2 Duo E8500|Intel Core 2 Duo E8600|Intel Core 2 Quad Q6600|Intel Core 2 Quad Q6700|Intel Core 2 Quad Q8200|Intel Core 2 Quad Q8300|Intel Core 2 Quad Q8400|Intel Core 2 Quad Q9300|Intel Core 2 Quad Q9400|Intel Core 2 Quad Q9450|Intel Core 2 Quad Q9500|Intel Core 2 Quad Q9505|Intel Core 2 Quad Q9550|Intel Core 2 Quad Q9650|Intel Core 2 Extreme QX9650|Intel Core 2 Extreme QX9770|Intel Core i3-530|Intel Core i3-540|Intel Core i3-550|Intel Core i3-560|Intel Core i3-2100|Intel Core i3-2105|Intel Core i3-2120|Intel Core i3-2125|Intel Core i3-2130|Intel Core i3-3220|Intel Core i3-3225|Intel Core i3-3240|Intel Core i3-3250|Intel Core i3-4130|Intel Core i3-4150|Intel Core i3-4160|Intel Core i3-4170|Intel Core i3-4330|Intel Core i3-4340|Intel Core i3-4350|Intel Core i3-4360|Intel Core i3-4370|Intel Core i3-6098P|Intel Core i3-6100|Intel Core i3-6100T|Intel Core i3-6300|Intel Core i3-6300T|Intel Core i3-6320|Intel Core i3-7100|Intel Core i3-7100T|Intel Core i3-7300|Intel Core i3-7300T|Intel Core i3-7320|Intel Core i3-7350K|Intel Core i3-8100|Intel Core i3-8100T|Intel Core i3-8300|Intel Core i3-8300T|Intel Core i3-8350K|Intel Core i3-9100|Intel Core i3-9100F|Intel Core i3-9100T|Intel Core i3-9300|Intel Core i3-9300T|Intel Core i3-9320|Intel Core i3-9350K|Intel Core i3-9350KF|Intel Core i3-10100|Intel Core i3-10100F|Intel Core i3-10100T|Intel Core i3-10105|Intel Core i3-10105F|Intel Core i3-10300|Intel Core i3-10305|Intel Core i3-10320|Intel Core i3-10325|Intel Core i3-11100|Intel Core i3-11100T|Intel Core i3-12100|Intel Core i3-12100F|Intel Core i3-12100T|Intel Core i3-12300|Intel Core i3-12300T|Intel Core i3-13100|Intel Core i3-13100F|Intel Core i3-13100T|Intel Core i3-14100|Intel Core i3-14100F|Intel Core i3-14100T|Intel Core i5-650|Intel Core i5-655K|Intel Core i5-660|Intel Core i5-661|Intel Core i5-670|Intel Core i5-680|Intel Core i5-2300|Intel Core i5-2310|Intel Core i5-2320|Intel Core i5-2380P|Intel Core i5-2400|Intel Core i5-2405S|Intel Core i5-2450P|Intel Core i5-2500|Intel Core i5-2500K|Intel Core i5-2500S|Intel Core i5-2500T|Intel Core i5-2550K|Intel Core i5-3330|Intel Core i5-3330S|Intel Core i5-3340|Intel Core i5-3350P|Intel Core i5-3450|Intel Core i5-3450S|Intel Core i5-3470|Intel Core i5-3470S|Intel Core i5-3475S|Intel Core i5-3550|Intel Core i5-3550S|Intel Core i5-3570|Intel Core i5-3570K|Intel Core i5-3570S|Intel Core i5-3570T|Intel Core i5-4430|Intel Core i5-4430S|Intel Core i5-4440|Intel Core i5-4440S|Intel Core i5-4460|Intel Core i5-4460S|Intel Core i5-4460T|Intel Core i5-4570|Intel Core i5-4570S|Intel Core i5-4570T|Intel Core i5-4590|Intel Core i5-4590S|Intel Core i5-4590T|Intel Core i5-4670|Intel Core i5-4670K|Intel Core i5-4670S|Intel Core i5-4670T|Intel Core i5-4690|Intel Core i5-4690K|Intel Core i5-4690S|Intel Core i5-4690T|Intel Core i5-5675C|Intel Core i5-6400|Intel Core i5-6400T|Intel Core i5-6402P|Intel Core i5-6410|Intel Core i5-6420P|Intel Core i5-6440EQ|Intel Core i5-6442EQ|Intel Core i5-6500|Intel Core i5-6500T|Intel Core i5-6600|Intel Core i5-6600K|Intel Core i5-6600T|Intel Core i5-7400|Intel Core i5-7400T|Intel Core i5-7440EQ|Intel Core i5-7442EQ|Intel Core i5-7500|Intel Core i5-7500T|Intel Core i5-7600|Intel Core i5-7600K|Intel Core i5-7600T|Intel Core i5-7640K|Intel Core i5-8400|Intel Core i5-8400T|Intel Core i5-8500|Intel Core i5-8500B|Intel Core i5-8500T|Intel Core i5-8600|Intel Core i5-8600K|Intel Core i5-8600T|Intel Core i5-9400|Intel Core i5-9400F|Intel Core i5-9400T|Intel Core i5-9500|Intel Core i5-9500F|Intel Core i5-9500T|Intel Core i5-9600|Intel Core i5-9600K|Intel Core i5-9600KF|Intel Core i5-9600T|Intel Core i5-10400|Intel Core i5-10400F|Intel Core i5-10400T|Intel Core i5-10500|Intel Core i5-10500T|Intel Core i5-10600|Intel Core i5-10600K|Intel Core i5-10600KF|Intel Core i5-10600T|Intel Core i5-11400|Intel Core i5-11400F|Intel Core i5-11400T|Intel Core i5-11500|Intel Core i5-11500T|Intel Core i5-11600|Intel Core i5-11600K|Intel Core i5-11600KF|Intel Core i5-11600T|Intel Core i5-12400|Intel Core i5-12400F|Intel Core i5-12400T|Intel Core i5-12500|Intel Core i5-12500T|Intel Core i5-12600|Intel Core i5-12600K|Intel Core i5-12600KF|Intel Core i5-12600T|Intel Core i5-13400|Intel Core i5-13400F|Intel Core i5-13400T|Intel Core i5-13500|Intel Core i5-13500T|Intel Core i5-13600|Intel Core i5-13600K|Intel Core i5-13600KF|Intel Core i5-13600T|Intel Core i5-14400|Intel Core i5-14400F|Intel Core i5-14400T|Intel Core i5-14500|Intel Core i5-14500T|Intel Core i5-14600|Intel Core i5-14600K|Intel Core i5-14600KF|Intel Core i5-14600T|Intel Core i7-860|Intel Core i7-870|Intel Core i7-875K|Intel Core i7-880|Intel Core i7-920|Intel Core i7-930|Intel Core i7-940|Intel Core i7-950|Intel Core i7-960|Intel Core i7-965 Extreme|Intel Core i7-970|Intel Core i7-975 Extreme|Intel Core i7-980|Intel Core i7-980X|Intel Core i7-990X|Intel Core i7-2600|Intel Core i7-2600K|Intel Core i7-2600S|Intel Core i7-2700K|Intel Core i7-3820|Intel Core i7-3930K|Intel Core i7-3960X|Intel Core i7-3970X|Intel Core i7-3770|Intel Core i7-3770K|Intel Core i7-3770S|Intel Core i7-3770T|Intel Core i7-4770|Intel Core i7-4770K|Intel Core i7-4770S|Intel Core i7-4770T|Intel Core i7-4790|Intel Core i7-4790K|Intel Core i7-4790S|Intel Core i7-4790T|Intel Core i7-4820K|Intel Core i7-4930K|Intel Core i7-4960X|Intel Core i7-5775C|Intel Core i7-5820K|Intel Core i7-5930K|Intel Core i7-5960X|Intel Core i7-6700|Intel Core i7-6700K|Intel Core i7-6700T|Intel Core i7-6800K|Intel Core i7-6850K|Intel Core i7-6900K|Intel Core i7-6950X|Intel Core i7-7700|Intel Core i7-7700K|Intel Core i7-7700T|Intel Core i7-7740X|Intel Core i7-7800X|Intel Core i7-7820X|Intel Core i7-7900X|Intel Core i7-7920X|Intel Core i7-7940X|Intel Core i7-7960X|Intel Core i7-7980XE|Intel Core i7-8086K|Intel Core i7-8700|Intel Core i7-8700K|Intel Core i7-8700T|Intel Core i7-9700|Intel Core i7-9700F|Intel Core i7-9700K|Intel Core i7-9700KF|Intel Core i7-9700T|Intel Core i7-9800X|Intel Core i7-10700|Intel Core i7-10700F|Intel Core i7-10700K|Intel Core i7-10700KF|Intel Core i7-10700T|Intel Core i7-11700|Intel Core i7-11700F|Intel Core i7-11700K|Intel Core i7-11700KF|Intel Core i7-11700T|Intel Core i7-12700|Intel Core i7-12700F|Intel Core i7-12700K|Intel Core i7-12700KF|Intel Core i7-12700T|Intel Core i7-13700|Intel Core i7-13700F|Intel Core i7-13700K|Intel Core i7-13700KF|Intel Core i7-13700T|Intel Core i7-14700|Intel Core i7-14700F|Intel Core i7-14700K|Intel Core i7-14700KF|Intel Core i7-14700T|Intel Core i9-7900X|Intel Core i9-7920X|Intel Core i9-7940X|Intel Core i9-7960X|Intel Core i9-7980XE|Intel Core i9-9900|Intel Core i9-9900K|Intel Core i9-9900KF|Intel Core i9-9900KS|Intel Core i9-9900T|Intel Core i9-9920X|Intel Core i9-9940X|Intel Core i9-9960X|Intel Core i9-9980XE|Intel Core i9-10900|Intel Core i9-10900F|Intel Core i9-10900K|Intel Core i9-10900KF|Intel Core i9-10900T|Intel Core i9-10920X|Intel Core i9-10940X|Intel Core i9-10980XE|Intel Core i9-11900|Intel Core i9-11900F|Intel Core i9-11900K|Intel Core i9-11900KF|Intel Core i9-11900T|Intel Core i9-12900|Intel Core i9-12900F|Intel Core i9-12900K|Intel Core i9-12900KF|Intel Core i9-12900KS|Intel Core i9-12900T|Intel Core i9-13900|Intel Core i9-13900F|Intel Core i9-13900K|Intel Core i9-13900KF|Intel Core i9-13900KS|Intel Core i9-13900T|Intel Core i9-14900|Intel Core i9-14900F|Intel Core i9-14900K|Intel Core i9-14900KF|Intel Core i9-14900KS|Intel Core i9-14900T|Intel Core Ultra 5 225|Intel Core Ultra 5 225F|Intel Core Ultra 5 235|Intel Core Ultra 5 245K|Intel Core Ultra 5 245KF|Intel Core Ultra 7 265|Intel Core Ultra 7 265F|Intel Core Ultra 7 265K|Intel Core Ultra 7 265KF|Intel Core Ultra 9 285|Intel Core Ultra 9 285K"),
+AMD:S("AMD Sempron 140|AMD Sempron 145|AMD Athlon 64 X2|AMD Athlon II X2 240|AMD Athlon II X2 245|AMD Athlon II X2 250|AMD Athlon II X2 255|AMD Athlon II X3 425|AMD Athlon II X3 435|AMD Athlon II X3 440|AMD Athlon II X3 445|AMD Athlon II X3 450|AMD Athlon II X4 620|AMD Athlon II X4 630|AMD Athlon II X4 635|AMD Athlon II X4 640|AMD Athlon II X4 645|AMD Athlon II X4 651|AMD Phenom II X2 545|AMD Phenom II X2 550|AMD Phenom II X2 555|AMD Phenom II X2 560|AMD Phenom II X2 565|AMD Phenom II X2 570|AMD Phenom II X3 710|AMD Phenom II X3 720|AMD Phenom II X4 810|AMD Phenom II X4 820|AMD Phenom II X4 830|AMD Phenom II X4 840|AMD Phenom II X4 925|AMD Phenom II X4 940|AMD Phenom II X4 945|AMD Phenom II X4 955|AMD Phenom II X4 960T|AMD Phenom II X4 965|AMD Phenom II X4 970|AMD Phenom II X4 975|AMD Phenom II X4 980|AMD Phenom II X6 1035T|AMD Phenom II X6 1045T|AMD Phenom II X6 1055T|AMD Phenom II X6 1075T|AMD Phenom II X6 1090T|AMD Phenom II X6 1100T|AMD A4-3300|AMD A4-3400|AMD A4-3420|AMD A4-4000|AMD A4-4020|AMD A4-5300|AMD A4-6300|AMD A4-7300|AMD A4-8350|AMD A4-9500|AMD A6-3500|AMD A6-3600|AMD A6-3620|AMD A6-3650|AMD A6-3670K|AMD A6-5400K|AMD A6-6400K|AMD A6-7400K|AMD A6-7470K|AMD A6-7480|AMD A6-9500|AMD A6-9500E|AMD A8-3800|AMD A8-3820|AMD A8-3850|AMD A8-3870K|AMD A8-5500|AMD A8-5600K|AMD A8-6500|AMD A8-6600K|AMD A8-7600|AMD A8-7650K|AMD A8-7670K|AMD A8-7680|AMD A8-9600|AMD A10-5700|AMD A10-5800K|AMD A10-6700|AMD A10-6800K|AMD A10-7700K|AMD A10-7800|AMD A10-7850K|AMD A10-7860K|AMD A10-7870K|AMD A10-7890K|AMD A10-9700|AMD A10-9700E|AMD A12-9800|AMD A12-9800E|AMD Athlon 200GE|AMD Athlon 220GE|AMD Athlon 240GE|AMD Athlon 3000G|AMD Athlon 300GE|AMD Athlon 320GE|AMD Athlon X2 340|AMD Athlon X2 350|AMD Athlon X2 370K|AMD Athlon X4 740|AMD Athlon X4 750K|AMD Athlon X4 760K|AMD Athlon X4 840|AMD Athlon X4 845|AMD Athlon X4 860K|AMD Athlon X4 870K|AMD Athlon X4 880K|AMD Athlon X4 940|AMD Athlon X4 950|AMD FX-4100|AMD FX-4130|AMD FX-4170|AMD FX-4200|AMD FX-4300|AMD FX-4320|AMD FX-4350|AMD FX-6100|AMD FX-6120|AMD FX-6200|AMD FX-6300|AMD FX-6330|AMD FX-6350|AMD FX-8100|AMD FX-8120|AMD FX-8140|AMD FX-8150|AMD FX-8300|AMD FX-8310|AMD FX-8320|AMD FX-8320E|AMD FX-8350|AMD FX-8370|AMD FX-8370E|AMD FX-9370|AMD FX-9590|AMD Ryzen 3 1200|AMD Ryzen 3 1200 AF|AMD Ryzen 3 1300X|AMD Ryzen 3 2200G|AMD Ryzen 3 3100|AMD Ryzen 3 3200G|AMD Ryzen 3 3300X|AMD Ryzen 3 4100|AMD Ryzen 3 4300G|AMD Ryzen 3 4300GE|AMD Ryzen 3 5300G|AMD Ryzen 3 5300GE|AMD Ryzen 5 1400|AMD Ryzen 5 1500X|AMD Ryzen 5 1600|AMD Ryzen 5 1600 AF|AMD Ryzen 5 1600X|AMD Ryzen 5 2400G|AMD Ryzen 5 2400GE|AMD Ryzen 5 2600|AMD Ryzen 5 2600E|AMD Ryzen 5 2600X|AMD Ryzen 5 3400G|AMD Ryzen 5 3400GE|AMD Ryzen 5 3500|AMD Ryzen 5 3500X|AMD Ryzen 5 3600|AMD Ryzen 5 3600X|AMD Ryzen 5 3600XT|AMD Ryzen 5 4500|AMD Ryzen 5 4600G|AMD Ryzen 5 4600GE|AMD Ryzen 5 4650G|AMD Ryzen 5 4650GE|AMD Ryzen 5 5500|AMD Ryzen 5 5500GT|AMD Ryzen 5 5600|AMD Ryzen 5 5600E|AMD Ryzen 5 5600G|AMD Ryzen 5 5600GE|AMD Ryzen 5 5600GT|AMD Ryzen 5 5600X|AMD Ryzen 5 5600XT|AMD Ryzen 5 7500F|AMD Ryzen 5 7600|AMD Ryzen 5 7600X|AMD Ryzen 5 8500G|AMD Ryzen 5 8500GE|AMD Ryzen 5 8600G|AMD Ryzen 5 8600GE|AMD Ryzen 5 9600|AMD Ryzen 5 9600X|AMD Ryzen 7 1700|AMD Ryzen 7 1700X|AMD Ryzen 7 1800X|AMD Ryzen 7 2700|AMD Ryzen 7 2700E|AMD Ryzen 7 2700X|AMD Ryzen 7 3700X|AMD Ryzen 7 3800X|AMD Ryzen 7 3800XT|AMD Ryzen 7 4700G|AMD Ryzen 7 4750G|AMD Ryzen 7 4750GE|AMD Ryzen 7 5700|AMD Ryzen 7 5700G|AMD Ryzen 7 5700GE|AMD Ryzen 7 5700X|AMD Ryzen 7 5700X3D|AMD Ryzen 7 5800|AMD Ryzen 7 5800X|AMD Ryzen 7 5800X3D|AMD Ryzen 7 5800XT|AMD Ryzen 7 7700|AMD Ryzen 7 7700X|AMD Ryzen 7 7800X3D|AMD Ryzen 7 8700F|AMD Ryzen 7 8700G|AMD Ryzen 7 8700GE|AMD Ryzen 7 9700X|AMD Ryzen 7 9800X3D|AMD Ryzen 9 3900|AMD Ryzen 9 3900X|AMD Ryzen 9 3900XT|AMD Ryzen 9 3950X|AMD Ryzen 9 5900|AMD Ryzen 9 5900X|AMD Ryzen 9 5900XT|AMD Ryzen 9 5950X|AMD Ryzen 9 7900|AMD Ryzen 9 7900X|AMD Ryzen 9 7900X3D|AMD Ryzen 9 7950X|AMD Ryzen 9 7950X3D|AMD Ryzen 9 9900X|AMD Ryzen 9 9900X3D|AMD Ryzen 9 9950X|AMD Ryzen 9 9950X3D|AMD Ryzen Threadripper 1900X|AMD Ryzen Threadripper 1920X|AMD Ryzen Threadripper 1950X|AMD Ryzen Threadripper 2920X|AMD Ryzen Threadripper 2950X|AMD Ryzen Threadripper 2970WX|AMD Ryzen Threadripper 2990WX|AMD Ryzen Threadripper 3960X|AMD Ryzen Threadripper 3970X|AMD Ryzen Threadripper 3990X|AMD Ryzen Threadripper PRO 3945WX|AMD Ryzen Threadripper PRO 3955WX|AMD Ryzen Threadripper PRO 3975WX|AMD Ryzen Threadripper PRO 3995WX|AMD Ryzen Threadripper PRO 5945WX|AMD Ryzen Threadripper PRO 5955WX|AMD Ryzen Threadripper PRO 5965WX|AMD Ryzen Threadripper PRO 5975WX|AMD Ryzen Threadripper PRO 5995WX|AMD Ryzen Threadripper 7960X|AMD Ryzen Threadripper 7970X|AMD Ryzen Threadripper 7980X|AMD Ryzen Threadripper PRO 7965WX|AMD Ryzen Threadripper PRO 7975WX|AMD Ryzen Threadripper PRO 7985WX|AMD Ryzen Threadripper PRO 7995WX"),
+Apple:S("Apple M1|Apple M1 Pro|Apple M1 Max|Apple M1 Ultra|Apple M2|Apple M2 Pro|Apple M2 Max|Apple M2 Ultra|Apple M3|Apple M3 Pro|Apple M3 Max|Apple M3 Ultra|Apple M4|Apple M4 Pro|Apple M4 Max|Apple M5")},
 "Todo en uno":{},
 "Servidor":{
-Intel:["Intel Xeon E3-1220 v3","Intel Xeon E3-1220 v5","Intel Xeon E3-1220 v6","Intel Xeon E3-1230 v3","Intel Xeon E3-1230 v5","Intel Xeon E3-1230 v6","Intel Xeon E3-1240 v3","Intel Xeon E3-1240 v5","Intel Xeon E3-1240 v6","Intel Xeon E3-1270 v3","Intel Xeon E3-1270 v5","Intel Xeon E3-1270 v6","Intel Xeon E5-2603 v3","Intel Xeon E5-2603 v4","Intel Xeon E5-2609 v3","Intel Xeon E5-2609 v4","Intel Xeon E5-2620 v3","Intel Xeon E5-2620 v4","Intel Xeon E5-2623 v3","Intel Xeon E5-2623 v4","Intel Xeon E5-2630 v3","Intel Xeon E5-2630 v4","Intel Xeon E5-2637 v3","Intel Xeon E5-2637 v4","Intel Xeon E5-2640 v3","Intel Xeon E5-2640 v4","Intel Xeon E5-2643 v3","Intel Xeon E5-2643 v4","Intel Xeon E5-2650 v3","Intel Xeon E5-2650 v4","Intel Xeon E5-2658 v3","Intel Xeon E5-2658 v4","Intel Xeon E5-2660 v3","Intel Xeon E5-2660 v4","Intel Xeon E5-2667 v3","Intel Xeon E5-2667 v4","Intel Xeon E5-2670 v3","Intel Xeon E5-2670 v4","Intel Xeon E5-2673 v3","Intel Xeon E5-2673 v4","Intel Xeon E5-2678 v3","Intel Xeon E5-2679 v4","Intel Xeon E5-2680 v3","Intel Xeon E5-2680 v4","Intel Xeon E5-2683 v3","Intel Xeon E5-2683 v4","Intel Xeon E5-2687W v3","Intel Xeon E5-2687W v4","Intel Xeon E5-2689 v4","Intel Xeon E5-2690 v3","Intel Xeon E5-2690 v4","Intel Xeon E5-2695 v3","Intel Xeon E5-2695 v4","Intel Xeon E5-2696 v3","Intel Xeon E5-2696 v4","Intel Xeon E5-2697 v3","Intel Xeon E5-2697 v4","Intel Xeon E5-2697A v4","Intel Xeon E5-2698 v3","Intel Xeon E5-2698 v4","Intel Xeon E5-2699 v3","Intel Xeon E5-2699 v4","Intel Xeon E5-2699A v4","Intel Xeon E-2124","Intel Xeon E-2124G","Intel Xeon E-2134","Intel Xeon E-2136","Intel Xeon E-2144G","Intel Xeon E-2146G","Intel Xeon E-2174G","Intel Xeon E-2176G","Intel Xeon E-2186G","Intel Xeon E-2224","Intel Xeon E-2224G","Intel Xeon E-2234","Intel Xeon E-2236","Intel Xeon E-2244G","Intel Xeon E-2246G","Intel Xeon E-2274G","Intel Xeon E-2276G","Intel Xeon E-2278G","Intel Xeon E-2286G","Intel Xeon E-2288G","Intel Xeon E-2304","Intel Xeon E-2314","Intel Xeon E-2324G","Intel Xeon E-2334","Intel Xeon E-2336","Intel Xeon E-2344G","Intel Xeon E-2346G","Intel Xeon E-2356G","Intel Xeon E-2374G","Intel Xeon E-2378","Intel Xeon E-2378G","Intel Xeon E-2386G","Intel Xeon E-2388G","Intel Xeon Bronze 3104","Intel Xeon Bronze 3106","Intel Xeon Bronze 3204","Intel Xeon Bronze 3206R","Intel Xeon Silver 4108","Intel Xeon Silver 4110","Intel Xeon Silver 4112","Intel Xeon Silver 4114","Intel Xeon Silver 4116","Intel Xeon Silver 4208","Intel Xeon Silver 4209T","Intel Xeon Silver 4210","Intel Xeon Silver 4210R","Intel Xeon Silver 4210T","Intel Xeon Silver 4214","Intel Xeon Silver 4214R","Intel Xeon Silver 4214Y","Intel Xeon Silver 4215","Intel Xeon Silver 4215R","Intel Xeon Silver 4216","Intel Xeon Silver 4309Y","Intel Xeon Silver 4310","Intel Xeon Silver 4310T","Intel Xeon Silver 4314","Intel Xeon Silver 4316","Intel Xeon Silver 4410T","Intel Xeon Silver 4410Y","Intel Xeon Silver 4416+","Intel Xeon Gold 5115","Intel Xeon Gold 5118","Intel Xeon Gold 5119T","Intel Xeon Gold 5120","Intel Xeon Gold 5122","Intel Xeon Gold 5215","Intel Xeon Gold 5215L","Intel Xeon Gold 5217","Intel Xeon Gold 5218","Intel Xeon Gold 5218L","Intel Xeon Gold 5218N","Intel Xeon Gold 5218R","Intel Xeon Gold 5218T","Intel Xeon Gold 5220","Intel Xeon Gold 5220R","Intel Xeon Gold 5220S","Intel Xeon Gold 5220T","Intel Xeon Gold 5222","Intel Xeon Gold 5315Y","Intel Xeon Gold 5317","Intel Xeon Gold 5318H","Intel Xeon Gold 5318N","Intel Xeon Gold 5318S","Intel Xeon Gold 5318Y","Intel Xeon Gold 5320","Intel Xeon Gold 5320T","Intel Xeon Gold 5411N","Intel Xeon Gold 5412U","Intel Xeon Gold 5415+","Intel Xeon Gold 5416S","Intel Xeon Gold 5418N","Intel Xeon Gold 5418S","Intel Xeon Gold 5418Y","Intel Xeon Gold 5420+","Intel Xeon Gold 6130","Intel Xeon Gold 6130H","Intel Xeon Gold 6130T","Intel Xeon Gold 6132","Intel Xeon Gold 6134","Intel Xeon Gold 6136","Intel Xeon Gold 6138","Intel Xeon Gold 6138P","Intel Xeon Gold 6138T","Intel Xeon Gold 6140","Intel Xeon Gold 6142","Intel Xeon Gold 6144","Intel Xeon Gold 6146","Intel Xeon Gold 6148","Intel Xeon Gold 6148F","Intel Xeon Gold 6150","Intel Xeon Gold 6152","Intel Xeon Gold 6154","Intel Xeon Gold 6208U","Intel Xeon Gold 6209U","Intel Xeon Gold 6210U","Intel Xeon Gold 6212U","Intel Xeon Gold 6222V","Intel Xeon Gold 6226","Intel Xeon Gold 6226R","Intel Xeon Gold 6230","Intel Xeon Gold 6230N","Intel Xeon Gold 6230R","Intel Xeon Gold 6230T","Intel Xeon Gold 6234","Intel Xeon Gold 6238","Intel Xeon Gold 6238L","Intel Xeon Gold 6238M","Intel Xeon Gold 6238R","Intel Xeon Gold 6238T","Intel Xeon Gold 6240","Intel Xeon Gold 6240L","Intel Xeon Gold 6240M","Intel Xeon Gold 6240R","Intel Xeon Gold 6240Y","Intel Xeon Gold 6242","Intel Xeon Gold 6242R","Intel Xeon Gold 6244","Intel Xeon Gold 6246","Intel Xeon Gold 6246R","Intel Xeon Gold 6248","Intel Xeon Gold 6248L","Intel Xeon Gold 6248M","Intel Xeon Gold 6248R","Intel Xeon Gold 6248Y","Intel Xeon Gold 6250","Intel Xeon Gold 6250L","Intel Xeon Gold 6252","Intel Xeon Gold 6252N","Intel Xeon Gold 6254","Intel Xeon Gold 6256","Intel Xeon Gold 6258R","Intel Xeon Gold 6312U","Intel Xeon Gold 6314U","Intel Xeon Gold 6326","Intel Xeon Gold 6330","Intel Xeon Gold 6330N","Intel Xeon Gold 6334","Intel Xeon Gold 6336Y","Intel Xeon Gold 6338","Intel Xeon Gold 6338N","Intel Xeon Gold 6338T","Intel Xeon Gold 6342","Intel Xeon Gold 6346","Intel Xeon Gold 6348","Intel Xeon Gold 6354","Intel Xeon Gold 6416H","Intel Xeon Gold 6421N","Intel Xeon Gold 6426Y","Intel Xeon Gold 6430","Intel Xeon Gold 6434","Intel Xeon Gold 6434H","Intel Xeon Gold 6438M","Intel Xeon Gold 6438N","Intel Xeon Gold 6438Y+","Intel Xeon Gold 6442Y","Intel Xeon Gold 6444Y","Intel Xeon Gold 6448H","Intel Xeon Gold 6448Y","Intel Xeon Gold 6454S","Intel Xeon Gold 6458Q","Intel Xeon Gold 6526Y","Intel Xeon Gold 6530","Intel Xeon Gold 6534","Intel Xeon Gold 6538N","Intel Xeon Gold 6538Y+","Intel Xeon Gold 6542Y","Intel Xeon Gold 6544Y","Intel Xeon Gold 6548N","Intel Xeon Gold 6548Y+","Intel Xeon Platinum 8153","Intel Xeon Platinum 8156","Intel Xeon Platinum 8158","Intel Xeon Platinum 8160","Intel Xeon Platinum 8160F","Intel Xeon Platinum 8160T","Intel Xeon Platinum 8164","Intel Xeon Platinum 8168","Intel Xeon Platinum 8170","Intel Xeon Platinum 8170M","Intel Xeon Platinum 8176","Intel Xeon Platinum 8176F","Intel Xeon Platinum 8176M","Intel Xeon Platinum 8180","Intel Xeon Platinum 8180M","Intel Xeon Platinum 8253","Intel Xeon Platinum 8256","Intel Xeon Platinum 8259CL","Intel Xeon Platinum 8260","Intel Xeon Platinum 8260L","Intel Xeon Platinum 8260M","Intel Xeon Platinum 8260Y","Intel Xeon Platinum 8268","Intel Xeon Platinum 8270","Intel Xeon Platinum 8270C","Intel Xeon Platinum 8270CL","Intel Xeon Platinum 8270L","Intel Xeon Platinum 8272CL","Intel Xeon Platinum 8276","Intel Xeon Platinum 8276L","Intel Xeon Platinum 8276M","Intel Xeon Platinum 8280","Intel Xeon Platinum 8280L","Intel Xeon Platinum 8280M","Intel Xeon Platinum 8351N","Intel Xeon Platinum 8352M","Intel Xeon Platinum 8352S","Intel Xeon Platinum 8352V","Intel Xeon Platinum 8352Y","Intel Xeon Platinum 8358","Intel Xeon Platinum 8358P","Intel Xeon Platinum 8360H","Intel Xeon Platinum 8360Y","Intel Xeon Platinum 8362","Intel Xeon Platinum 8368","Intel Xeon Platinum 8368Q","Intel Xeon Platinum 8370C","Intel Xeon Platinum 8370H","Intel Xeon Platinum 8375C","Intel Xeon Platinum 8376H","Intel Xeon Platinum 8380","Intel Xeon Platinum 8380H","Intel Xeon Platinum 8452Y","Intel Xeon Platinum 8454H","Intel Xeon Platinum 8460H","Intel Xeon Platinum 8460Y+","Intel Xeon Platinum 8461V","Intel Xeon Platinum 8462Y+","Intel Xeon Platinum 8468","Intel Xeon Platinum 8468H","Intel Xeon Platinum 8468V","Intel Xeon Platinum 8470","Intel Xeon Platinum 8470N","Intel Xeon Platinum 8470Q","Intel Xeon Platinum 8471N","Intel Xeon Platinum 8473C","Intel Xeon Platinum 8480+","Intel Xeon Platinum 8490H","Intel Xeon Platinum 8558","Intel Xeon Platinum 8558P","Intel Xeon Platinum 8562Y+","Intel Xeon Platinum 8568Y+","Intel Xeon Platinum 8570","Intel Xeon Platinum 8571N","Intel Xeon Platinum 8573C","Intel Xeon Platinum 8580","Intel Xeon Platinum 8592+","Intel Xeon Platinum 8592V","Intel Xeon W-2102","Intel Xeon W-2104","Intel Xeon W-2123","Intel Xeon W-2125","Intel Xeon W-2133","Intel Xeon W-2135","Intel Xeon W-2145","Intel Xeon W-2155","Intel Xeon W-2175","Intel Xeon W-2195","Intel Xeon W-2223","Intel Xeon W-2225","Intel Xeon W-2235","Intel Xeon W-2245","Intel Xeon W-2255","Intel Xeon W-2265","Intel Xeon W-2275","Intel Xeon W-2295","Intel Xeon W-3223","Intel Xeon W-3225","Intel Xeon W-3235","Intel Xeon W-3245","Intel Xeon W-3245M","Intel Xeon W-3265","Intel Xeon W-3265M","Intel Xeon W-3275","Intel Xeon W-3275M","Intel Xeon W3-2423","Intel Xeon W3-2425","Intel Xeon W5-2445","Intel Xeon W5-2455X","Intel Xeon W5-2465X","Intel Xeon W7-2475X","Intel Xeon W7-2495X","Intel Xeon W9-3475X","Intel Xeon W9-3495X"],
-AMD:["AMD Opteron 4332 HE","AMD Opteron 4334","AMD Opteron 4340","AMD Opteron 4365 EE","AMD Opteron 4376 HE","AMD Opteron 4386","AMD Opteron 6262 HE","AMD Opteron 6272","AMD Opteron 6274","AMD Opteron 6276","AMD Opteron 6278","AMD Opteron 6282 SE","AMD Opteron 6284 SE","AMD Opteron 6308","AMD Opteron 6320","AMD Opteron 6328","AMD Opteron 6338P","AMD Opteron 6344","AMD Opteron 6348","AMD Opteron 6366 HE","AMD Opteron 6376","AMD Opteron 6378","AMD Opteron 6380","AMD Opteron 6386 SE","AMD EPYC 7232P","AMD EPYC 7251","AMD EPYC 7252","AMD EPYC 7261","AMD EPYC 7262","AMD EPYC 7272","AMD EPYC 7281","AMD EPYC 7282","AMD EPYC 7301","AMD EPYC 7302","AMD EPYC 7302P","AMD EPYC 7313","AMD EPYC 7313P","AMD EPYC 7321","AMD EPYC 7321P","AMD EPYC 7351","AMD EPYC 7351P","AMD EPYC 7352","AMD EPYC 7371","AMD EPYC 7401","AMD EPYC 7401P","AMD EPYC 7402","AMD EPYC 7402P","AMD EPYC 7413","AMD EPYC 7443","AMD EPYC 7443P","AMD EPYC 7451","AMD EPYC 7452","AMD EPYC 7501","AMD EPYC 7502","AMD EPYC 7502P","AMD EPYC 7513","AMD EPYC 7532","AMD EPYC 7542","AMD EPYC 7543","AMD EPYC 7543P","AMD EPYC 7551","AMD EPYC 7551P","AMD EPYC 7552","AMD EPYC 7571","AMD EPYC 7601","AMD EPYC 7642","AMD EPYC 7643","AMD EPYC 7662","AMD EPYC 7663","AMD EPYC 7702","AMD EPYC 7702P","AMD EPYC 7713","AMD EPYC 7713P","AMD EPYC 7742","AMD EPYC 7763","AMD EPYC 7773X","AMD EPYC 9174F","AMD EPYC 9224","AMD EPYC 9254","AMD EPYC 9274F","AMD EPYC 9334","AMD EPYC 9354","AMD EPYC 9354P","AMD EPYC 9374F","AMD EPYC 9384X","AMD EPYC 9454","AMD EPYC 9454P","AMD EPYC 9474F","AMD EPYC 9484X","AMD EPYC 9534","AMD EPYC 9554","AMD EPYC 9554P","AMD EPYC 9555","AMD EPYC 9555P","AMD EPYC 9564","AMD EPYC 9575F","AMD EPYC 9634","AMD EPYC 9644","AMD EPYC 9654","AMD EPYC 9654P","AMD EPYC 9655","AMD EPYC 9655P","AMD EPYC 9664","AMD EPYC 9734","AMD EPYC 9754","AMD EPYC 9755","AMD EPYC 9965"],
-Apple:[]}
-};
-cpus["Todo en uno"]={Intel:[...cpus["Portátil"].Intel,"Intel Core i3-10100T","Intel Core i5-10400T","Intel Core i5-11400T","Intel Core i5-12400T","Intel Core i7-10700T","Intel Core i5-13400T","Intel Core i7-13700T"],AMD:cpus["Portátil"].AMD,Apple:["Apple M1","Apple M3","Apple M4"]};
-const sistemas={
-Windows:["Windows 11 Pro","Windows 11 Home","Windows 11 Pro for Workstations","Windows 11 Education","Windows 11 Enterprise","Windows 10 Pro","Windows 10 Home","Windows 10 Pro for Workstations","Windows 10 Education","Windows 10 Enterprise","Windows 10 LTSC","Windows 8.1 Pro","Windows 8.1","Windows 8 Pro","Windows 8","Windows 7 Ultimate","Windows 7 Professional","Windows 7 Home Premium","Windows 7 Starter","Windows Vista","Windows XP Professional","Windows XP Home"],
-"Windows Server":["Windows Server 2025","Windows Server 2022","Windows Server 2019","Windows Server 2016","Windows Server 2012 R2","Windows Server 2008 R2"],
-Linux:["Ubuntu 24.04","Ubuntu 22.04","Ubuntu 20.04","Linux Mint","Debian 12","Debian 11","Fedora","openSUSE","Arch Linux","Zorin OS"],
-macOS:["macOS Sonoma","macOS Ventura","macOS Monterey","macOS Big Sur","macOS Catalina"],
-ChromeOS:["ChromeOS"],
-"Sin sistema operativo":["Sin sistema operativo"]
-};
-const marcasRAM=["Kingston","Samsung","Crucial","Corsair","ADATA","SK Hynix","Micron","G.Skill","Patriot","TeamGroup","Lexar","PNY","XPG","HyperX","Fury"];
-const specsRAM={
-"DDR2":{cap:[1,2,4],vel:["533 MHz","667 MHz","800 MHz","1066 MHz"]},
-"DDR3":{cap:[2,4,6,8,16],vel:["1066 MHz","1333 MHz","1600 MHz","1866 MHz","2133 MHz"]},
-"DDR3L":{cap:[2,4,6,8,16],vel:["1066 MHz","1333 MHz","1600 MHz","1866 MHz"]},
-"DDR4":{cap:[4,8,12,16,24,32,64],vel:["2133 MHz","2400 MHz","2666 MHz","2933 MHz","3200 MHz","3600 MHz","4000 MHz"]},
-"LPDDR4":{cap:[4,8,12,16,24,32],vel:["3200 MHz","3733 MHz","4266 MHz"]},
-"DDR5":{cap:[8,12,16,24,32,48,64,96],vel:["4800 MHz","5200 MHz","5600 MHz","6000 MHz","6400 MHz","7200 MHz"]},
-"LPDDR5":{cap:[8,12,16,24,32,64],vel:["5500 MHz","6400 MHz","7500 MHz","8533 MHz"]}
-};
-const marcasDisco=["Western Digital","Seagate","Samsung","Kingston","Crucial","SanDisk","Toshiba","Hitachi","ADATA","Intel","Lexar","PNY","XPG","Gigabyte","MSI"];
-const capsDisco=["32 GB","64 GB","120 GB","128 GB","160 GB","240 GB","250 GB","256 GB","320 GB","480 GB","500 GB","512 GB","750 GB","1 TB","2 TB","3 TB","4 TB","6 TB","8 TB","10 TB","12 TB"];
-const val=id=>document.getElementById(id).value;
-const esImpresora=()=>val('tipo')==='Impresora';
-const conNA=arr=>[NA,...(arr||[])];
-const fuentes={
-tipo:()=>conNA(["Portátil","PC de escritorio","Todo en uno","Servidor","Impresora"]),
-marcaPC:()=>conNA(Object.keys(esImpresora()?modelosImpresora:modelos)),
-modeloPC:()=>conNA((esImpresora()?modelosImpresora:modelos)[val('marcaPC')]),
-tipoImpresora:()=>conNA(["Tinta / sistema continuo","Cartucho de tinta","Láser","Matriz de punto","Térmica"]),
-conexion:()=>conNA(["USB","Wifi","Red / Ethernet","USB y wifi"]),
-tipoSO:()=>conNA(Object.keys(sistemas)),
-so:()=>conNA(sistemas[val('tipoSO')]),
-marcaCPU:()=>conNA(["Intel","AMD","Apple"]),
-cpu:()=>conNA(cpus[val('tipo')]&&cpus[val('tipo')][val('marcaCPU')]),
-estado:()=>conNA(["Reparado y funcionando","Funcionando con observaciones","Pendiente repuesto","Sin reparación"]),
-marcaRAM:()=>conNA(marcasRAM),
-tipoRAM:()=>conNA(Object.keys(specsRAM)),
-marcaDisco:()=>conNA(marcasDisco),
-tipoDisco:()=>conNA(["HDD mecánico","SSD SATA","SSD NVMe M.2","SSD M.2 SATA","eMMC","SSHD híbrido"]),
-capDisco:()=>conNA(capsDisco),
-smart:()=>conNA(["Bueno","Precaución","Malo","No verificado"])
-};
-function actualizarAccesoriosEstado(){
- const tipo=val('tipo');
- crearChecks('faltantes',faltantesPorTipo[tipo]||faltantesPC,'chkFaltante');
- crearChecks('extras',extrasPorTipo[tipo]||extrasPC,'chkExtra');
- crearChecks('estadoFisico',estadoPorTipo[tipo]||estadoPC,'chkEstado');
-}
-function cambiarModo(){
- modoImpresora=esImpresora();
- ['tipoSO','so','marcaCPU','cpu'].forEach(id=>document.getElementById(id).closest('label').style.display=modoImpresora?'none':'');
- document.getElementById('bloqueImpresora').style.display=modoImpresora?'block':'none';
- ['rams','discos'].forEach(id=>{
-   const cont=document.getElementById(id);
-   cont.style.display=modoImpresora?'none':'';
-   cont.previousElementSibling.style.display=modoImpresora?'none':'';
- });
- crearChecks('fallas',Object.keys(modoImpresora?fallasImpresora:fallas),'chkFalla');
- crearChecks('soluciones',Object.keys(modoImpresora?solucionesImpresora:soluciones),'chkSolucion');
-}
-function activarBuscador(inp){
- const lista=document.createElement('div');
- lista.className='lista';lista.style.display='none';
- inp.parentElement.appendChild(lista);
- function mostrar(todas){
-   let opciones=[];
-   if(inp.dataset.fuente)opciones=fuentes[inp.dataset.fuente]();
-   else if(inp.dataset.opciones)opciones=JSON.parse(inp.dataset.opciones);
-   const texto=inp.value.toLowerCase();
-   const filtradas=todas?opciones:opciones.filter(o=>o.toLowerCase().includes(texto));
-   lista.innerHTML='';
-   if(!filtradas.length){lista.style.display='none';return}
-   filtradas.forEach(o=>{
-     const item=document.createElement('div');
-     item.textContent=o;
-     item.onmousedown=e=>{
-       e.preventDefault();
-       inp.value=o;
-       lista.style.display='none';
-       inp.dispatchEvent(new Event('change'));
-       actualizar();
-     };
-     lista.appendChild(item);
-   });
-   lista.style.display='block';
- }
- inp.addEventListener('focus',()=>mostrar(true));
- inp.addEventListener('click',()=>mostrar(true));
- inp.addEventListener('input',()=>{mostrar(false);actualizar();});
- inp.addEventListener('blur',()=>setTimeout(()=>lista.style.display='none',150));
-}
+Intel:S("Intel Xeon E3-1220 v3|Intel Xeon E3-1220 v5|Intel Xeon E3-1220 v6|Intel Xeon E3-1230 v3|Intel Xeon E3-1230 v5|Intel Xeon E3-1230 v6|Intel Xeon E3-1240 v3|Intel Xeon E3-1240 v5|Intel Xeon E3-1240 v6|Intel Xeon E3-1270 v3|Intel Xeon E3-1270 v5|Intel Xeon E3-1270 v6|Intel Xeon E5-2603 v3|Intel Xeon E5-2603 v4|Intel Xeon E5-2609 v3|Intel Xeon E5-2609 v4|Intel Xeon E5-2620 v3|Intel Xeon E5-2620 v4|Intel Xeon E5-2623 v3|Intel Xeon E5-2623 v4|Intel Xeon E5-2630 v3|Intel Xeon E5-2630 v4|Intel Xeon E5-2637 v3|Intel Xeon E5-2637 v4|Intel Xeon E5-2640 v3|Intel Xeon E5-2640 v4|Intel Xeon E5-2643 v3|Intel Xeon E5-2643 v4|Intel Xeon E5-2650 v3|Intel Xeon E5-2650 v4|Intel Xeon E5-2658 v3|Intel Xeon E5-2658 v4|Intel Xeon E5-2660 v3|Intel Xeon E5-2660 v4|Intel Xeon E5-2667 v3|Intel Xeon E5-2667 v4|Intel Xeon E5-2670 v3|Intel Xeon E5-2670 v4|Intel Xeon E5-2673 v3|Intel Xeon E5-2673 v4|Intel Xeon E5-2678 v3|Intel Xeon E5-2679 v4|Intel Xeon E5-2680 v3|Intel Xeon E5-2680 v4|Intel Xeon E5-2683 v3|Intel Xeon E5-2683 v4|Intel Xeon E5-2687W v3|Intel Xeon E5-2687W v4|Intel Xeon E5-2689 v4|Intel Xeon E5-2690 v3|Intel Xeon E5-2690 v4|Intel Xeon E5-2695 v3|Intel Xeon E5-2695 v4|Intel Xeon E5-2696 v3|Intel Xeon E5-2696 v4|Intel Xeon E5-2697 v3|Intel Xeon E5-2697 v4|Intel Xeon E5-2697A v4|Intel Xeon E5-2698 v3|Intel Xeon E5-2698 v4|Intel Xeon E5-2699 v3|Intel Xeon E5-2699 v4|Intel Xeon E5-2699A v4|Intel Xeon E-2124|Intel Xeon E-2124G|Intel Xeon E-2134|Intel Xeon E-2136|Intel Xeon E-2144G|Intel Xeon E-2146G|Intel Xeon E-2174G|Intel Xeon E-2176G|Intel Xeon E-2186G|Intel Xeon E-2224|Intel Xeon E-2224G|Intel Xeon E-2234|Intel Xeon E-2236|Intel Xeon E-2244G|Intel Xeon E-2246G|Intel Xeon E-2274G|Intel Xeon E-2276G|Intel Xeon E-2278G|Intel Xeon E-2286G|Intel Xeon E-2288G|Intel Xeon E-2304|Intel Xeon E-2314|Intel Xeon E-2324G|Intel Xeon E-2334|Intel Xeon E-2336|Intel Xeon E-2344G|Intel Xeon E-2346G|Intel Xeon E-2356G|Intel Xeon E-2374G|Intel Xeon E-2378|Intel Xeon E-2378G|Intel Xeon E-2386G|Intel Xeon E-2388G|Intel Xeon Bronze 3104|Intel Xeon Bronze 3106|Intel Xeon Bronze 3204|Intel Xeon Bronze 3206R|Intel Xeon Silver 4108|Intel Xeon Silver 4110|Intel Xeon Silver 4112|Intel Xeon Silver 4114|Intel Xeon Silver 4116|Intel Xeon Silver 4208|Intel Xeon Silver 4209T|Intel Xeon Silver 4210|Intel Xeon Silver 4210R|Intel Xeon Silver 4210T|Intel Xeon Silver 4214|Intel Xeon Silver 4214R|Intel Xeon Silver 4214Y|Intel Xeon Silver 4215|Intel Xeon Silver 4215R|Intel Xeon Silver 4216|Intel Xeon Silver 4309Y|Intel Xeon Silver 4310|Intel Xeon Silver 4310T|Intel Xeon Silver 4314|Intel Xeon Silver 4316|Intel Xeon Silver 4410T|Intel Xeon Silver 4410Y|Intel Xeon Silver 4416+|Intel Xeon Gold 5115|Intel Xeon Gold 5118|Intel Xeon Gold 5119T|Intel Xeon Gold 5120|Intel Xeon Gold 5122|Intel Xeon Gold 5215|Intel Xeon Gold 5215L|Intel Xeon Gold 5217|Intel Xeon Gold 5218|Intel Xeon Gold 5218L|Intel Xeon Gold 5218N|Intel Xeon Gold 5218R|Intel Xeon Gold 5218T|Intel Xeon Gold 5220|Intel Xeon Gold 5220R|Intel Xeon Gold 5220S|Intel Xeon Gold 5220T|Intel Xeon Gold 5222|Intel Xeon Gold 5315Y|Intel Xeon Gold 5317|Intel Xeon Gold 5318H|Intel Xeon Gold 5318N|Intel Xeon Gold 5318S|Intel Xeon Gold 5318Y|Intel Xeon Gold 5320|Intel Xeon Gold 5320T|Intel Xeon Gold 5411N|Intel Xeon Gold 5412U|Intel Xeon Gold 5415+|Intel Xeon Gold 5416S|Intel Xeon Gold 5418N|Intel Xeon Gold 5418S|Intel Xeon Gold 5418Y|Intel Xeon Gold 5420+|Intel Xeon Gold 6130|Intel Xeon Gold 6130H|Intel Xeon Gold 6130T|Intel Xeon Gold 6132|Intel Xeon Gold 6134|Intel Xeon Gold 6136|Intel Xeon Gold 6138|Intel Xeon Gold 6138P|Intel Xeon Gold 6138T|Intel Xeon Gold 6140|Intel Xeon Gold 6142|Intel Xeon Gold 6144|Intel Xeon Gold 6146|Intel Xeon Gold 6148|Intel Xeon Gold 6148F|Intel Xeon Gold 6150|Intel Xeon Gold 6152|Intel Xeon Gold 6154|Intel Xeon Gold 6208U|Intel Xeon Gold 6209U|Intel Xeon Gold 6210U|Intel Xeon Gold 6212U|Intel Xeon Gold 6222V|Intel Xeon Gold 6226|Intel Xeon Gold 6226R|Intel Xeon Gold 6230|Intel Xeon Gold 6230N|Intel Xeon Gold 6230R|Intel Xeon Gold 6230T|Intel Xeon Gold 6234|Intel Xeon Gold 6238|Intel Xeon Gold 6238L|Intel Xeon Gold 6238M|Intel Xeon Gold 6238R|Intel Xeon Gold 6238T|Intel Xeon Gold 6240|Intel Xeon Gold 6240L|Intel Xeon Gold 6240M|Intel Xeon Gold 6240R|Intel Xeon Gold 6240Y|Intel Xeon Gold 6242|Intel Xeon Gold 6242R|Intel Xeon Gold 6244|Intel Xeon Gold 6246|Intel Xeon Gold 6246R|Intel Xeon Gold 6248|Intel Xeon Gold 6248L|Intel Xeon Gold 6248M|Intel Xeon Gold 6248R|Intel Xeon Gold 6248Y|Intel Xeon Gold 6250|Intel Xeon Gold 6250L|Intel Xeon Gold 6252|Intel Xeon Gold 6252N|Intel Xeon Gold 6254|Intel Xeon Gold 6256|Intel Xeon Gold 6258R|Intel Xeon Gold 6312U|Intel Xeon Gold 6314U|Intel Xeon Gold 6326|Intel Xeon Gold 6330|Intel Xeon Gold 6330N|Intel Xeon Gold 6334|Intel Xeon Gold 6336Y|Intel Xeon Gold 6338|Intel Xeon Gold 6338N|Intel Xeon Gold 6338T|Intel Xeon Gold 6342|Intel Xeon Gold 6346|Intel Xeon Gold 6348|Intel Xeon Gold 6354|Intel Xeon Gold 6416H|Intel Xeon Gold 6421N|Intel Xeon Gold 6426Y|Intel Xeon Gold 6430|Intel Xeon Gold 6434|Intel Xeon Gold 6434H|Intel Xeon Gold 6438M|Intel Xeon Gold 6438N|Intel Xeon Gold 6438Y+|Intel Xeon Gold 6442Y|Intel Xeon Gold 6444Y|Intel Xeon Gold 6448H|Intel Xeon Gold 6448Y|Intel Xeon Gold 6454S|Intel Xeon Gold 6458Q|Intel Xeon Gold 6526Y|Intel Xeon Gold 6530|Intel Xeon Gold 6534|Intel Xeon Gold 6538N|Intel Xeon Gold 6538Y+|Intel Xeon Gold 6542Y|Intel Xeon Gold 6544Y|Intel Xeon Gold 6548N|Intel Xeon Gold 6548Y+|Intel Xeon Platinum 8153|Intel Xeon Platinum 8156|Intel Xeon Platinum 8158|Intel Xeon Platinum 8160|Intel Xeon Platinum 8160F|Intel Xeon Platinum 8160T|Intel Xeon Platinum 8164|Intel Xeon Platinum 8168|Intel Xeon Platinum 8170|Intel Xeon Platinum 8170M|Intel Xeon Platinum 8176|Intel Xeon Platinum 8176F|Intel Xeon Platinum 8176M|Intel Xeon Platinum 8180|Intel Xeon Platinum 8180M|Intel Xeon Platinum 8253|Intel Xeon Platinum 8256|Intel Xeon Platinum 8259CL|Intel Xeon Platinum 8260|Intel Xeon Platinum 8260L|Intel Xeon Platinum 8260M|Intel Xeon Platinum 8260Y|Intel Xeon Platinum 8268|Intel Xeon Platinum 8270|Intel Xeon Platinum 8270C|Intel Xeon Platinum 8270CL|Intel Xeon Platinum 8270L|Intel Xeon Platinum 8272CL|Intel Xeon Platinum 8276|Intel Xeon Platinum 8276L|Intel Xeon Platinum 8276M|Intel Xeon Platinum 8280|Intel Xeon Platinum 8280L|Intel Xeon Platinum 8280M|Intel Xeon Platinum 8351N|Intel Xeon Platinum 8352M|Intel Xeon Platinum 8352S|Intel Xeon Platinum 8352V|Intel Xeon Platinum 8352Y|Intel Xeon Platinum 8358|Intel Xeon Platinum 8358P|Intel Xeon Platinum 8360H|Intel Xeon Platinum 8360Y|Intel Xeon Platinum 8362|Intel Xeon Platinum 8368|Intel Xeon Platinum 8368Q|Intel Xeon Platinum 8370C|Intel Xeon Platinum 8370H|Intel Xeon Platinum 8375C|Intel Xeon Platinum 8376H|Intel Xeon Platinum 8380|Intel Xeon Platinum 8380H|Intel Xeon Platinum 8452Y|Intel Xeon Platinum 8454H|Intel Xeon Platinum 8460H|Intel Xeon Platinum 8460Y+|Intel Xeon Platinum 8461V|Intel Xeon Platinum 8462Y+|Intel Xeon Platinum 8468|Intel Xeon Platinum 8468H|Intel Xeon Platinum 8468V|Intel Xeon Platinum 8470|Intel Xeon Platinum 8470N|Intel Xeon Platinum 8470Q|Intel Xeon Platinum 8471N|Intel Xeon Platinum 8473C|Intel Xeon Platinum 8480+|Intel Xeon Platinum 8490H|Intel Xeon Platinum 8558|Intel Xeon Platinum 8558P|Intel Xeon Platinum 8562Y+|Intel Xeon Platinum 8568Y+|Intel Xeon Platinum 8570|Intel Xeon Platinum 8571N|Intel Xeon Platinum 8573C|Intel Xeon Platinum 8580|Intel Xeon Platinum 8592+|Intel Xeon Platinum 8592V|Intel Xeon W-2102|Intel Xeon W-2104|Intel Xeon W-2123|Intel Xeon W-2125|Intel Xeon W-2133|Intel Xeon W-2135|Intel Xeon W-2145|Intel Xeon W-2155|Intel Xeon W-2175|Intel Xeon W-2195|Intel Xeon W-2223|Intel Xeon W-2225|Intel Xeon W-2235|Intel Xeon W-2245|Intel Xeon W-2255|Intel Xeon W-2265|Intel Xeon W-2275|Intel Xeon W-2295|Intel Xeon W-3223|Intel Xeon W-3225|Intel Xeon W-3235|Intel Xeon W-3245|Intel Xeon W-3245M|Intel Xeon W-3265|Intel Xeon W-3265M|Intel Xeon W-3275|Intel Xeon W-3275M|Intel Xeon W3-2423|Intel Xeon W3-2425|Intel Xeon W5-2445|Intel Xeon W5-2455X|Intel Xeon W5-2465X|Intel Xeon W7-2475X|Intel Xeon W7-2495X|Intel Xeon W9-3475X|Intel Xeon W9-3495X"),
+AMD:S("AMD Opteron 4332 HE|AMD Opteron 4334|AMD Opteron 4340|AMD Opteron 4365 EE|AMD Opteron 4376 HE|AMD Opteron 4386|AMD Opteron 6262 HE|AMD Opteron 6272|AMD Opteron 6274|AMD Opteron 6276|AMD Opteron 6278|AMD Opteron 6282 SE|AMD Opteron 6284 SE|AMD Opteron 6308|AMD Opteron 6320|AMD Opteron 6328|AMD Opteron 6338P|AMD Opteron 6344|AMD Opteron 6348|AMD Opteron 6366 HE|AMD Opteron 6376|AMD Opteron 6378|AMD Opteron 6380|AMD Opteron 6386 SE|AMD EPYC 7232P|AMD EPYC 7251|AMD EPYC 7252|AMD EPYC 7261|AMD EPYC 7262|AMD EPYC 7272|AMD EPYC 7281|AMD EPYC 7282|AMD EPYC 7301|AMD EPYC 7302|AMD EPYC 7302P|AMD EPYC 7313|AMD EPYC 7313P|AMD EPYC 7321|AMD EPYC 7321P|AMD EPYC 7351|AMD EPYC 7351P|AMD EPYC 7352|AMD EPYC 7371|AMD EPYC 7401|AMD EPYC 7401P|AMD EPYC 7402|AMD EPYC 7402P|AMD EPYC 7413|AMD EPYC 7443|AMD EPYC 7443P|AMD EPYC 7451|AMD EPYC 7452|AMD EPYC 7501|AMD EPYC 7502|AMD EPYC 7502P|AMD EPYC 7513|AMD EPYC 7532|AMD EPYC 7542|AMD EPYC 7543|AMD EPYC 7543P|AMD EPYC 7551|AMD EPYC 7551P|AMD EPYC 7552|AMD EPYC 7571|AMD EPYC 7601|AMD EPYC 7642|AMD EPYC 7643|AMD EPYC 7662|AMD EPYC 7663|AMD EPYC 7702|AMD EPYC 7702P|AMD EPYC 7713|AMD EPYC 7713P|AMD EPYC 7742|AMD EPYC 7763|AMD EPYC 7773X|AMD EPYC 9174F|AMD EPYC 9224|AMD EPYC 9254|AMD EPYC 9274F|AMD EPYC 9334|AMD EPYC 9354|AMD EPYC 9354P|AMD EPYC 9374F|AMD EPYC 9384X|AMD EPYC 9454|AMD EPYC 9454P|AMD EPYC 9474F|AMD EPYC 9484X|AMD EPYC 9534|AMD EPYC 9554|AMD EPYC 9554P|AMD EPYC 9555|AMD EPYC 9555P|AMD EPYC 9564|AMD EPYC 9575F|AMD EPYC 9634|AMD EPYC 9644|AMD EPYC 9654|AMD EPYC 9654P|AMD EPYC 9655|AMD EPYC 9655P|AMD EPYC 9664|AMD EPYC 9734|AMD EPYC 9754|AMD EPYC 9755|AMD EPYC 9965"),
+Apple:[]}};
+cpus["Todo en uno"]={Intel:[...cpus["Portátil"].Intel,...S("Intel Core i3-10100T|Intel Core i5-10400T|Intel Core i5-11400T|Intel Core i5-12400T|Intel Core i7-10700T|Intel Core i5-13400T|Intel Core i7-13700T")],AMD:cpus["Portátil"].AMD,Apple:S("Apple M1|Apple M3|Apple M4")};
+const sistemas={Windows:S("Windows 11 Pro|Windows 11 Home|Windows 11 Pro for Workstations|Windows 11 Education|Windows 11 Enterprise|Windows 10 Pro|Windows 10 Home|Windows 10 Pro for Workstations|Windows 10 Education|Windows 10 Enterprise|Windows 10 LTSC|Windows 8.1 Pro|Windows 8.1|Windows 8 Pro|Windows 8|Windows 7 Ultimate|Windows 7 Professional|Windows 7 Home Premium|Windows 7 Starter|Windows Vista|Windows XP Professional|Windows XP Home"),"Windows Server":S("Windows Server 2025|Windows Server 2022|Windows Server 2019|Windows Server 2016|Windows Server 2012 R2|Windows Server 2008 R2"),Linux:S("Ubuntu 24.04|Ubuntu 22.04|Ubuntu 20.04|Linux Mint|Debian 12|Debian 11|Fedora|openSUSE|Arch Linux|Zorin OS"),macOS:S("macOS Sonoma|macOS Ventura|macOS Monterey|macOS Big Sur|macOS Catalina"),ChromeOS:["ChromeOS"],"Sin sistema operativo":["Sin sistema operativo"]};
+const marcasRAM=S("Kingston|Samsung|Crucial|Corsair|ADATA|SK Hynix|Micron|G.Skill|Patriot|TeamGroup|Lexar|PNY|XPG|HyperX|Fury");
+const specsRAM={"DDR2":{cap:[1,2,4],vel:S("533 MHz|667 MHz|800 MHz|1066 MHz")},"DDR3":{cap:[2,4,6,8,16],vel:S("1066 MHz|1333 MHz|1600 MHz|1866 MHz|2133 MHz")},"DDR3L":{cap:[2,4,6,8,16],vel:S("1066 MHz|1333 MHz|1600 MHz|1866 MHz")},"DDR4":{cap:[4,8,12,16,24,32,64],vel:S("2133 MHz|2400 MHz|2666 MHz|2933 MHz|3200 MHz|3600 MHz|4000 MHz")},"LPDDR4":{cap:[4,8,12,16,24,32],vel:S("3200 MHz|3733 MHz|4266 MHz")},"DDR5":{cap:[8,12,16,24,32,48,64,96],vel:S("4800 MHz|5200 MHz|5600 MHz|6000 MHz|6400 MHz|7200 MHz")},"LPDDR5":{cap:[8,12,16,24,32,64],vel:S("5500 MHz|6400 MHz|7500 MHz|8533 MHz")}};
+const marcasDisco=S("Western Digital|Seagate|Samsung|Kingston|Crucial|SanDisk|Toshiba|Hitachi|ADATA|Intel|Lexar|PNY|XPG|Gigabyte|MSI");
+const capsDisco=S("32 GB|64 GB|120 GB|128 GB|160 GB|240 GB|250 GB|256 GB|320 GB|480 GB|500 GB|512 GB|750 GB|1 TB|2 TB|3 TB|4 TB|6 TB|8 TB|10 TB|12 TB");
+const val=id=>document.getElementById(id).value,esImpresora=()=>val('tipo')==='Impresora',conNA=a=>[NA,...(a||[])];
+const fuentes={tipo:()=>conNA(S("Portátil|PC de escritorio|Todo en uno|Servidor|Impresora")),marcaPC:()=>conNA(Object.keys(esImpresora()?modelosImpresora:modelos)),modeloPC:()=>conNA((esImpresora()?modelosImpresora:modelos)[val('marcaPC')]),tipoImpresora:()=>conNA(S("Tinta / sistema continuo|Cartucho de tinta|Láser|Matriz de punto|Térmica")),conexion:()=>conNA(S("USB|Wifi|Red / Ethernet|USB y wifi")),tipoSO:()=>conNA(Object.keys(sistemas)),so:()=>conNA(sistemas[val('tipoSO')]),marcaCPU:()=>conNA(S("Intel|AMD|Apple")),cpu:()=>conNA(cpus[val('tipo')]&&cpus[val('tipo')][val('marcaCPU')]),estado:()=>conNA(S("Reparado y funcionando|Funcionando con observaciones|Pendiente repuesto|Sin reparación")),marcaRAM:()=>conNA(marcasRAM),tipoRAM:()=>conNA(Object.keys(specsRAM)),marcaDisco:()=>conNA(marcasDisco),tipoDisco:()=>conNA(S("HDD mecánico|SSD SATA|SSD NVMe M.2|SSD M.2 SATA|eMMC|SSHD híbrido")),capDisco:()=>conNA(capsDisco),smart:()=>conNA(S("Bueno|Precaución|Malo|No verificado"))};
+function actualizarAccesoriosEstado(){const t=val('tipo');crearChecks('faltantes',faltantesPorTipo[t]||faltantesPC,'chkFaltante');crearChecks('extras',extrasPorTipo[t]||extrasPC,'chkExtra');crearChecks('estadoFisico',estadoPorTipo[t]||estadoPC,'chkEstado');}
+function cambiarModo(){modoImpresora=esImpresora();['tipoSO','so','marcaCPU','cpu'].forEach(id=>document.getElementById(id).closest('label').style.display=modoImpresora?'none':'');document.getElementById('bloqueImpresora').style.display=modoImpresora?'block':'none';document.getElementById('seccionRAM').style.display=modoImpresora?'none':'';document.getElementById('seccionDiscos').style.display=modoImpresora?'none':'';crearChecks('fallas',Object.keys(modoImpresora?fallasImpresora:fallas),'chkFalla');crearChecks('soluciones',Object.keys(modoImpresora?solucionesImpresora:soluciones),'chkSolucion');}
+function activarBuscador(inp){const lista=document.createElement('div');lista.className='lista';lista.style.display='none';inp.parentElement.appendChild(lista);function mostrar(todas){let op=[];if(inp.dataset.fuente)op=fuentes[inp.dataset.fuente]();else if(inp.dataset.opciones)op=JSON.parse(inp.dataset.opciones);const f=todas?op:op.filter(o=>o.toLowerCase().includes(inp.value.toLowerCase()));lista.innerHTML='';if(!f.length){lista.style.display='none';return}f.forEach(o=>{const i=document.createElement('div');i.textContent=o;i.onmousedown=e=>{e.preventDefault();inp.value=o;lista.style.display='none';inp.dispatchEvent(new Event('change'));actualizar();};lista.appendChild(i);});lista.style.display='block';}inp.addEventListener('focus',()=>mostrar(true));inp.addEventListener('click',()=>mostrar(true));inp.addEventListener('input',()=>{mostrar(false);actualizar();});inp.addEventListener('blur',()=>setTimeout(()=>lista.style.display='none',150));}
 document.querySelectorAll('.auto').forEach(activarBuscador);
-function renumerar(id,nombre){
- [...document.querySelectorAll('#'+id+' .bloque')].forEach((b,i)=>b.querySelector('.titulo').textContent=nombre+' '+(i+1));
-}
-function eliminarBloque(btn,id,nombre,agregar){
- const contenedor=document.getElementById(id);
- btn.closest('.bloque').remove();
- if(!contenedor.querySelector('.bloque'))agregar();
- renumerar(id,nombre);
- actualizar();
-}
-function ajustarRAM(inp){
- const bloque=inp.closest('.bloque');
- const spec=specsRAM[inp.value];
- const cap=bloque.querySelector('.capRAM');
- const vel=bloque.querySelector('.velRAM');
- if(!spec){
-   cap.dataset.opciones=JSON.stringify([NA]);
-   vel.dataset.opciones=JSON.stringify([NA]);
-   cap.value=NA;vel.value=NA;actualizar();return;
- }
- cap.dataset.opciones=JSON.stringify(conNA(spec.cap.map(v=>v+' GB')));
- vel.dataset.opciones=JSON.stringify(conNA(spec.vel));
- cap.value=spec.cap[0]+' GB';
- vel.value=spec.vel[0];
- actualizar();
-}
-function agregarRAM(){
- if(document.querySelectorAll('#rams .bloque').length>=4)return alert('Máximo 4 memorias RAM');
- const d=document.createElement('div');d.className='bloque';
- d.innerHTML=`<div class="bloque-head"><b class="titulo"></b>
- <div class="botones">
- <button class="btn-mas" title="Agregar memoria" onclick="agregarRAM()">+</button>
- <button class="btn-menos" title="Eliminar memoria" onclick="eliminarBloque(this,'rams','Memoria',agregarRAM)">−</button>
- </div></div>
- <div class="grid4">
- <label>Marca <input class="auto" data-fuente="marcaRAM" placeholder="Escribe o selecciona"></label>
- <label>Tipo <input class="auto tipoRAM" data-fuente="tipoRAM" placeholder="Escribe o selecciona" onchange="ajustarRAM(this)"></label>
- <label>Capacidad <input class="auto capRAM" data-opciones='["N/A"]' placeholder="Escribe o selecciona" onchange="actualizar()"></label>
- <label>Velocidad <input class="auto velRAM" data-opciones='["N/A"]' placeholder="Escribe o selecciona"></label>
- </div>`;
- document.getElementById('rams').appendChild(d);
- d.querySelectorAll('.auto').forEach(activarBuscador);
- renumerar('rams','Memoria');
-}
-function agregarDisco(){
- if(document.querySelectorAll('#discos .bloque').length>=4)return alert('Máximo 4 discos');
- const d=document.createElement('div');d.className='bloque';
- d.innerHTML=`<div class="bloque-head"><b class="titulo"></b>
- <div class="botones">
- <button class="btn-mas" title="Agregar disco" onclick="agregarDisco()">+</button>
- <button class="btn-menos" title="Eliminar disco" onclick="eliminarBloque(this,'discos','Disco',agregarDisco)">−</button>
- </div></div>
- <div class="grid4">
- <label>Marca <input class="auto" data-fuente="marcaDisco" placeholder="Escribe o selecciona"></label>
- <label>Tipo <input class="auto tipoDisco" data-fuente="tipoDisco" placeholder="Escribe o selecciona" onchange="actualizar()"></label>
- <label>Capacidad <input class="auto" data-fuente="capDisco" placeholder="Escribe o selecciona"></label>
- <label>Estado SMART <input class="auto smart" data-fuente="smart" placeholder="Escribe o selecciona" onchange="actualizar()"></label>
- </div>`;
- document.getElementById('discos').appendChild(d);
- d.querySelectorAll('.auto').forEach(activarBuscador);
- renumerar('discos','Disco');
-}
-const fallas={
-"Equipo lento":"El equipo ingresa por lentitud general, con demoras en el encendido y en la apertura de programas.",
-"No enciende":"El equipo ingresa porque no enciende ni muestra señales de carga.",
-"No carga el sistema operativo":"El equipo ingresa porque no carga el sistema operativo y se queda en la pantalla de inicio o de reparación.",
-"Pantalla azul":"El equipo ingresa por pantallazos azules y reinicios inesperados durante su uso.",
-"Se apaga solo":"El equipo ingresa porque se apaga solo después de un tiempo de uso.",
-"Se recalienta":"El equipo ingresa por recalentamiento excesivo y ruido constante del ventilador.",
-"Equipo sucio / requiere mantenimiento":"El equipo ingresa para mantenimiento, con acumulación de polvo y suciedad interna y externa.",
-"Disco con sectores dañados":"El equipo ingresa con fallas de lectura en el disco de almacenamiento, compatibles con sectores dañados.",
-"Virus / publicidad":"El equipo ingresa por presencia de virus, publicidad y programas no deseados.",
-"Sin internet / wifi":"El equipo ingresa porque no se conecta a internet ni detecta redes wifi.",
-"Olvidó la contraseña":"El equipo ingresa porque el usuario olvidó la contraseña de acceso.",
-"Archivos borrados":"El equipo ingresa para recuperación de archivos eliminados.",
-"Batería no carga":"El equipo ingresa porque la batería no carga o no retiene la carga.",
-"Teclado o touchpad falla":"El equipo ingresa por falla en el teclado o en el touchpad.",
-"Pantalla sin imagen":"El equipo ingresa porque enciende pero no da imagen en pantalla.",
-"Otros":""
-};
+function renumerar(id,n){[...document.querySelectorAll('#'+id+' .bloque')].forEach((b,i)=>b.querySelector('.titulo').textContent=n+' '+(i+1));}
+function eliminarBloque(btn,id,n,ag){const c=document.getElementById(id);btn.closest('.bloque').remove();if(!c.querySelector('.bloque'))ag();renumerar(id,n);actualizar();}
+function ajustarRAM(inp){const b=inp.closest('.bloque'),sp=specsRAM[inp.value],cap=b.querySelector('.capRAM'),vel=b.querySelector('.velRAM');if(!sp){cap.dataset.opciones=vel.dataset.opciones='["N/A"]';cap.value=vel.value=NA;actualizar();return;}cap.dataset.opciones=JSON.stringify(conNA(sp.cap.map(v=>v+' GB')));vel.dataset.opciones=JSON.stringify(conNA(sp.vel));cap.value=sp.cap[0]+' GB';vel.value=sp.vel[0];actualizar();}
+function agregarRAM(){if(document.querySelectorAll('#rams .bloque').length>=4)return alert('Máximo 4 memorias RAM');const d=document.createElement('div');d.className='bloque';d.innerHTML=`<div class="bloque-head"><b class="titulo"></b><div class="botones"><button class="btn-mas" onclick="agregarRAM()">+</button><button class="btn-menos" onclick="eliminarBloque(this,'rams','Memoria',agregarRAM)">−</button></div></div><div class="grid4"><label>Marca <input class="auto" data-fuente="marcaRAM" placeholder="Escribe o selecciona"></label><label>Tipo <input class="auto tipoRAM" data-fuente="tipoRAM" placeholder="Escribe o selecciona" onchange="ajustarRAM(this)"></label><label>Capacidad <input class="auto capRAM" data-opciones='["N/A"]' placeholder="Escribe o selecciona" onchange="actualizar()"></label><label>Velocidad <input class="auto velRAM" data-opciones='["N/A"]' placeholder="Escribe o selecciona"></label></div>`;document.getElementById('rams').appendChild(d);d.querySelectorAll('.auto').forEach(activarBuscador);renumerar('rams','Memoria');}
+function agregarDisco(){if(document.querySelectorAll('#discos .bloque').length>=4)return alert('Máximo 4 discos');const d=document.createElement('div');d.className='bloque';d.innerHTML=`<div class="bloque-head"><b class="titulo"></b><div class="botones"><button class="btn-mas" onclick="agregarDisco()">+</button><button class="btn-menos" onclick="eliminarBloque(this,'discos','Disco',agregarDisco)">−</button></div></div><div class="grid4"><label>Marca <input class="auto" data-fuente="marcaDisco" placeholder="Escribe o selecciona"></label><label>Tipo <input class="auto tipoDisco" data-fuente="tipoDisco" placeholder="Escribe o selecciona" onchange="actualizar()"></label><label>Capacidad <input class="auto" data-fuente="capDisco" placeholder="Escribe o selecciona"></label><label>Estado SMART <input class="auto smart" data-fuente="smart" placeholder="Escribe o selecciona" onchange="actualizar()"></label></div>`;document.getElementById('discos').appendChild(d);d.querySelectorAll('.auto').forEach(activarBuscador);renumerar('discos','Disco');}
+const fallas={"Equipo lento":"El equipo ingresa por lentitud general, con demoras en el encendido y en la apertura de programas.","No enciende":"El equipo ingresa porque no enciende ni muestra señales de carga.","No carga el sistema operativo":"El equipo ingresa porque no carga el sistema operativo y se queda en la pantalla de inicio o de reparación.","Pantalla azul":"El equipo ingresa por pantallazos azules y reinicios inesperados durante su uso.","Se apaga solo":"El equipo ingresa porque se apaga solo después de un tiempo de uso.","Se recalienta":"El equipo ingresa por recalentamiento excesivo y ruido constante del ventilador.","Equipo sucio / requiere mantenimiento":"El equipo ingresa para mantenimiento, con acumulación de polvo y suciedad interna y externa.","Disco con sectores dañados":"El equipo ingresa con fallas de lectura en el disco de almacenamiento, compatibles con sectores dañados.","Virus / publicidad":"El equipo ingresa por presencia de virus, publicidad y programas no deseados.","Sin internet / wifi":"El equipo ingresa porque no se conecta a internet ni detecta redes wifi.","Olvidó la contraseña":"El equipo ingresa porque el usuario olvidó la contraseña de acceso.","Archivos borrados":"El equipo ingresa para recuperación de archivos eliminados.","Batería no carga":"El equipo ingresa porque la batería no carga o no retiene la carga.","Teclado o touchpad falla":"El equipo ingresa por falla en el teclado o en el touchpad.","Pantalla sin imagen":"El equipo ingresa porque enciende pero no da imagen en pantalla.","Otros":""};
 const soluciones={
 "Mantenimiento de software":{t:"Se realizó mantenimiento de software: limpieza de archivos temporales y de registro, desinstalación de programas innecesarios, optimización de programas de arranque, actualización del sistema operativo, de drivers y del antivirus.",g:1},
 "Revisión y reparación de encendido":{t:"Se revisó el circuito de encendido, la fuente o cargador y la batería según el tipo de equipo, se corrigió la falla y se verificó el encendido correcto.",g:1},
@@ -476,196 +272,119 @@ const soluciones={
 "Ampliación de RAM":{t:"Se amplió la memoria RAM del equipo y se verificó su reconocimiento correcto en el sistema, mejorando el rendimiento multitarea.",g:3},
 "Formateo e instalación de sistema operativo":{t:"Se formateó el equipo y se instaló el sistema operativo desde cero, con drivers actualizados, programas básicos y activación del sistema.",g:1},
 "Respaldo de información":{t:"Se realizó la copia de seguridad completa de la información del usuario.",g:0},
-"Otros":{t:"",g:0}
-};
-function crearChecks(id,items,clase){
- const c=document.getElementById(id);
- c.innerHTML='';
- const ordenados=[...items].sort((a,b)=>{
-   if(a==='Otros')return 1;
-   if(b==='Otros')return -1;
-   return a.localeCompare(b,'es');
- });
- ordenados.forEach(t=>{c.innerHTML+=`<label><input type="checkbox" class="${clase}" value="${t}" onchange="actualizar()"> ${t}</label>`});
-}
-crearChecks('faltantes',faltantesPC,'chkFaltante');
-crearChecks('extras',extrasPC,'chkExtra');
-crearChecks('estadoFisico',estadoPC,'chkEstado');
-crearChecks('fallas',Object.keys(fallas),'chkFalla');
-crearChecks('soluciones',Object.keys(soluciones),'chkSolucion');
-const may=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
-const punto=s=>s?(s.endsWith('.')?s:s+'.'):'';
+"Otros":{t:"",g:0}};
+function crearChecks(id,items,clase){const c=document.getElementById(id);c.innerHTML='';[...items].sort((a,b)=>a==='Otros'?1:b==='Otros'?-1:a.localeCompare(b,'es')).forEach(t=>{c.innerHTML+=`<label><input type="checkbox" class="${clase}" value="${t}" onchange="actualizar()"> ${t}</label>`});}
+crearChecks('faltantes',faltantesPC,'chkFaltante');crearChecks('extras',extrasPC,'chkExtra');crearChecks('estadoFisico',estadoPC,'chkEstado');crearChecks('fallas',Object.keys(fallas),'chkFalla');crearChecks('soluciones',Object.keys(soluciones),'chkSolucion');
+const may=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s,punto=s=>s?(s.endsWith('.')?s:s+'.'):'';
 function crecer(t){t.style.height='auto';t.style.height=(t.scrollHeight+6)+'px'}
 let autoDesc='',autoRec='';
-function ponerTexto(id,nuevo,anterior){
- const t=document.getElementById(id);
- let extra='';
- if(anterior&&t.value.startsWith(anterior))extra=t.value.slice(anterior.length);
- t.value=nuevo+extra;crecer(t);return nuevo;
-}
+function ponerTexto(id,nuevo,ant){const t=document.getElementById(id);let ex='';if(ant&&t.value.startsWith(ant))ex=t.value.slice(ant.length);t.value=nuevo+ex;crecer(t);return nuevo;}
 function actualizar(){
- const tipo=val('tipo');
- if(tipo!==tipoActual){tipoActual=tipo;actualizarAccesoriosEstado();}
+ const tipo=val('tipo');if(tipo!==tipoActual){tipoActual=tipo;actualizarAccesoriosEstado();}
  if(esImpresora()!==modoImpresora)cambiarModo();
- const fallasActivas=modoImpresora?fallasImpresora:fallas;
- const solucionesActivas=modoImpresora?solucionesImpresora:soluciones;
- const f=[...document.querySelectorAll('.chkFalla:checked')].map(x=>x.value);
- const sel=[...document.querySelectorAll('.chkSolucion:checked')].map(x=>x.value);
- const faltan=document.getElementById('chkFaltan').checked;
- const traeExtras=document.getElementById('chkExtras').checked;
- document.getElementById('bloqueFaltantes').style.display=faltan?'block':'none';
- document.getElementById('bloqueExtras').style.display=traeExtras?'block':'none';
- const faltantes=faltan?[...document.querySelectorAll('.chkFaltante:checked')].map(x=>x.value):[];
- const extras=traeExtras?[...document.querySelectorAll('.chkExtra:checked')].map(x=>x.value):[];
- const est=[...document.querySelectorAll('.chkEstado:checked')].map(x=>x.value);
- const tiene=s=>sel.includes(s);
- const hayFalla=s=>f.includes(s);
+ const fA=modoImpresora?fallasImpresora:fallas,sA=modoImpresora?solucionesImpresora:soluciones;
+ const f=[...document.querySelectorAll('.chkFalla:checked')].map(x=>x.value),sel=[...document.querySelectorAll('.chkSolucion:checked')].map(x=>x.value);
+ const faltan=document.getElementById('chkFaltan').checked,trae=document.getElementById('chkExtras').checked;
+ document.getElementById('bloqueFaltantes').style.display=faltan?'block':'none';document.getElementById('bloqueExtras').style.display=trae?'block':'none';
+ const faltantes=faltan?[...document.querySelectorAll('.chkFaltante:checked')].map(x=>x.value):[],extras=trae?[...document.querySelectorAll('.chkExtra:checked')].map(x=>x.value):[],est=[...document.querySelectorAll('.chkEstado:checked')].map(x=>x.value);
+ const tiene=s=>sel.includes(s),hay=s=>f.includes(s);
  document.getElementById('lblOtroAccesorio').style.display=(faltantes.includes('Otros')||extras.includes('Otros'))?'block':'none';
  document.getElementById('lblOtroEstado').style.display=est.includes('Otros')?'block':'none';
- document.getElementById('lblOtraFalla').style.display=hayFalla('Otros')?'block':'none';
+ document.getElementById('lblOtraFalla').style.display=hay('Otros')?'block':'none';
  document.getElementById('lblOtraSolucion').style.display=tiene('Otros')?'block':'none';
- let partes=f.filter(x=>x!=='Otros').map(x=>fallasActivas[x]);
- if(hayFalla('Otros')&&val('otraFalla').trim())partes.push(punto(may(val('otraFalla').trim())));
- partes.push(...sel.filter(x=>x!=='Otros').map(x=>solucionesActivas[x].t));
+ let partes=f.filter(x=>x!=='Otros').map(x=>fA[x]);
+ if(hay('Otros')&&val('otraFalla').trim())partes.push(punto(may(val('otraFalla').trim())));
+ partes.push(...sel.filter(x=>x!=='Otros').map(x=>sA[x].t));
  if(tiene('Otros')&&val('otraSolucion').trim())partes.push(punto(may(val('otraSolucion').trim())));
- let texto=partes.join(' ');
- if(sel.length)texto+=' El equipo fue probado y entregado funcionando correctamente.';
+ let texto=partes.join(' ');if(sel.length)texto+=' El equipo fue probado y entregado funcionando correctamente.';
  autoDesc=ponerTexto('descSolucion',may(texto.trim()),autoDesc);
- const meses=Math.max(0,...sel.map(x=>solucionesActivas[x].g));
+ const meses=Math.max(0,...sel.map(x=>sA[x].g));
  document.getElementById('garantia').value=sel.length?(meses?meses+(meses===1?' mes':' meses'):'Sin garantía'):'';
- const ram=modoImpresora?0:[...document.querySelectorAll('.capRAM')].reduce((a,e)=>a+(parseFloat(e.value)||0),0);
- const tipoRAM=document.querySelector('.tipoRAM')?.value||'';
- const discos=modoImpresora?[]:[...document.querySelectorAll('.tipoDisco')].map(e=>e.value).filter(v=>v&&v!==NA);
- const smarts=modoImpresora?[]:[...document.querySelectorAll('.smart')].map(e=>e.value);
- const haySSD=discos.some(d=>d.includes('SSD'));
- const hayHDD=discos.includes('HDD mecánico');
- const so=val('so');
- const esWin11=so.includes('Windows 11');
- const esWin10=so.includes('Windows 10');
- const cpuL=(val('cpu')||'').toLowerCase();
- const cpuBasico=!modoImpresora&&(cpuL.includes('celeron')||cpuL.includes('pentium')||cpuL.includes('atom')||cpuL.includes('athlon'));
+ const ram=modoImpresora?0:[...document.querySelectorAll('.capRAM')].reduce((a,e)=>a+(parseFloat(e.value)||0),0),tipoRAM=document.querySelector('.tipoRAM')?.value||'';
+ const discos=modoImpresora?[]:[...document.querySelectorAll('.tipoDisco')].map(e=>e.value).filter(v=>v&&v!==NA),smarts=modoImpresora?[]:[...document.querySelectorAll('.smart')].map(e=>e.value);
+ const haySSD=discos.some(d=>d.includes('SSD')),hayHDD=discos.includes('HDD mecánico'),so=val('so'),w11=so.includes('Windows 11'),w10=so.includes('Windows 10');
+ const cpuL=(val('cpu')||'').toLowerCase(),basico=!modoImpresora&&/celeron|pentium|atom|athlon/.test(cpuL);
  let rec=[];
- if(faltantes.includes('Memoria RAM')&&!tiene('Ampliación de RAM'))
-   rec.push('El equipo ingresó sin memoria RAM, por lo que se recomienda instalar memoria RAM compatible para que pueda encender y funcionar correctamente.');
- if((faltantes.includes('Disco de almacenamiento')||faltantes.includes('Discos duros'))&&!tiene('Cambio de disco e instalación de SO')&&!tiene('Clonación de disco'))
-   rec.push('El equipo ingresó sin disco de almacenamiento, por lo que se recomienda instalar una unidad de estado sólido e instalar el sistema operativo.');
- if(faltantes.includes('Cartucho / tóner'))
-   rec.push('La impresora ingresó sin cartucho o tóner, por lo que se recomienda instalar el consumible correspondiente para poder imprimir.');
- if(faltantes.includes('Batería')&&!tiene('Cambio de batería'))
-   rec.push('El equipo ingresó sin batería, por lo que se recomienda instalarla para poder usarlo sin estar conectado al cargador.');
- if(est.includes('Pantalla quebrada'))
-   rec.push('Se recomienda el cambio de la pantalla, ya que ingresó quebrada.');
- if(est.includes('Bisagras flojas'))
-   rec.push('Se recomienda revisar y ajustar las bisagras para evitar daños en la pantalla y en la carcasa al abrir y cerrar el equipo.');
- if(esWin11&&ram&&ram<8&&!tiene('Ampliación de RAM'))
-   rec.push(`El equipo tiene ${so} con solo ${ram} GB de memoria RAM, capacidad insuficiente para este sistema operativo, por lo que se recomienda ampliar la memoria RAM a mínimo 8 GB ${tipoRAM&&tipoRAM!==NA?tipoRAM:''}.`);
- else if(esWin10&&ram&&ram<4&&!tiene('Ampliación de RAM'))
-   rec.push(`El equipo tiene ${so} con solo ${ram} GB de memoria RAM, capacidad insuficiente para este sistema operativo, por lo que se recomienda ampliar la memoria RAM a mínimo 8 GB ${tipoRAM&&tipoRAM!==NA?tipoRAM:''}.`);
- if((esWin11||esWin10)&&hayHDD&&!haySSD&&!tiene('Cambio de disco e instalación de SO')&&!tiene('Clonación de disco'))
-   rec.push(`El equipo tiene ${so} instalado en un disco mecánico, lo que hace lento el encendido y la apertura de programas, por lo que se recomienda reemplazarlo por una unidad de estado sólido.`);
- if((smarts.includes('Precaución')||smarts.includes('Malo'))&&!tiene('Cambio de disco e instalación de SO')&&!tiene('Clonación de disco'))
-   rec.push('Se recomienda reemplazar el disco de almacenamiento de manera inmediata, ya que su estado SMART indica riesgo de falla, y realizar respaldo de la información.');
- if((hayFalla('Se recalienta')||hayFalla('Se apaga solo')||hayFalla('Equipo sucio / requiere mantenimiento')||est.includes('Sucio'))&&!tiene('Mantenimiento de hardware')&&!tiene('Mantenimiento general'))
-   rec.push('Se recomienda realizar mantenimiento de hardware con limpieza interna y cambio de pasta térmica.');
- if(hayFalla('Equipo lento')&&!tiene('Mantenimiento de software')&&!tiene('Formateo e instalación de sistema operativo')&&!rec.some(r=>r.includes('memoria RAM')||r.includes('estado sólido')))
-   rec.push('Se recomienda realizar mantenimiento de software periódicamente para evitar la acumulación de programas y archivos innecesarios.');
- if(hayFalla('Virus / publicidad')||tiene('Eliminación de virus'))
-   rec.push('Se recomienda mantener el antivirus actualizado, no descargar programas de sitios no oficiales y no abrir archivos de remitentes desconocidos.');
- if(hayFalla('Olvidó la contraseña'))
-   rec.push('Se recomienda guardar la contraseña en un lugar seguro para facilitar la recuperación.');
- if(hayFalla('Archivos borrados')||hayFalla('Disco con sectores dañados'))
-   rec.push('Se recomienda realizar copias de seguridad periódicas en un disco externo o en la nube para evitar la pérdida de información.');
- if(cpuBasico&&(esWin11||esWin10))
-   rec.push(`El procesador es de gama básica para ${so}, adecuado para tareas de oficina, estudio y navegación; no se recomienda para programas exigentes ni juegos.`);
- if(tipo==='Portátil'){
-   if(hayFalla('Batería no carga')&&!tiene('Cambio de batería'))
-     rec.push('Se recomienda el cambio de la batería, ya que no retiene la carga correctamente.');
-   rec.push('Al ser un equipo portátil, se recomienda utilizarlo sobre superficies planas y ventiladas, no obstruir las rejillas de ventilación, cuidar el cargador y la batería, y realizar mantenimiento de hardware cada 6 a 12 meses.');
- }
- if(tipo==='PC de escritorio')
-   rec.push('Al ser un equipo de escritorio con componentes separados, se recomienda mantener ventilada la torre, revisar periódicamente monitor, teclado y mouse, utilizar regulador o UPS para protegerlo de variaciones de voltaje y realizar mantenimiento de hardware cada 6 a 12 meses.');
- if(tipo==='Todo en uno')
-   rec.push('Al ser un equipo todo en uno, la pantalla y los componentes van integrados, por lo que se recomienda no obstruir las rejillas de ventilación traseras, utilizar regulador o UPS y realizar mantenimiento de hardware cada 6 a 12 meses.');
- if(tipo==='Servidor')
-   rec.push('Al ser un servidor, se recomienda mantener copias de seguridad automáticas y verificadas, utilizar UPS, monitorear el estado de los discos y realizar mantenimiento programado fuera del horario laboral.');
- if(modoImpresora)
-   rec.push('Al ser una impresora, se recomienda utilizar papel en buen estado y sin humedad, no forzar las hojas atascadas, mantenerla libre de polvo, utilizar tinta o tóner de buena calidad y realizar mantenimiento cada 6 a 12 meses según el volumen de impresión.');
- if(!rec.length&&(f.length||sel.length))
-   rec.push('El equipo cumple con las especificaciones recomendadas para su uso. Se sugiere mantenimiento preventivo cada 6 a 12 meses y copias de seguridad periódicas.');
- const datosCompletos=tipo.trim()&&f.length&&sel.length;
- if(!datosCompletos)rec=[];
+ if(faltantes.includes('Memoria RAM')&&!tiene('Ampliación de RAM'))rec.push('El equipo ingresó sin memoria RAM, por lo que se recomienda instalar memoria RAM compatible para que pueda encender y funcionar correctamente.');
+ if((faltantes.includes('Disco de almacenamiento')||faltantes.includes('Discos duros'))&&!tiene('Cambio de disco e instalación de SO')&&!tiene('Clonación de disco'))rec.push('El equipo ingresó sin disco de almacenamiento, por lo que se recomienda instalar una unidad de estado sólido e instalar el sistema operativo.');
+ if(faltantes.includes('Cartucho / tóner'))rec.push('La impresora ingresó sin cartucho o tóner, por lo que se recomienda instalar el consumible correspondiente para poder imprimir.');
+ if(faltantes.includes('Batería')&&!tiene('Cambio de batería'))rec.push('El equipo ingresó sin batería, por lo que se recomienda instalarla para poder usarlo sin estar conectado al cargador.');
+ if(est.includes('Pantalla quebrada'))rec.push('Se recomienda el cambio de la pantalla, ya que ingresó quebrada.');
+ if(est.includes('Bisagras flojas'))rec.push('Se recomienda revisar y ajustar las bisagras para evitar daños en la pantalla y en la carcasa al abrir y cerrar el equipo.');
+ if(w11&&ram&&ram<8&&!tiene('Ampliación de RAM'))rec.push(`El equipo tiene ${so} con solo ${ram} GB de memoria RAM, capacidad insuficiente para este sistema operativo, por lo que se recomienda ampliar la memoria RAM a mínimo 8 GB ${tipoRAM&&tipoRAM!==NA?tipoRAM:''}.`);
+ else if(w10&&ram&&ram<4&&!tiene('Ampliación de RAM'))rec.push(`El equipo tiene ${so} con solo ${ram} GB de memoria RAM, capacidad insuficiente para este sistema operativo, por lo que se recomienda ampliar la memoria RAM a mínimo 8 GB ${tipoRAM&&tipoRAM!==NA?tipoRAM:''}.`);
+ if((w11||w10)&&hayHDD&&!haySSD&&!tiene('Cambio de disco e instalación de SO')&&!tiene('Clonación de disco'))rec.push(`El equipo tiene ${so} instalado en un disco mecánico, lo que hace lento el encendido y la apertura de programas, por lo que se recomienda reemplazarlo por una unidad de estado sólido.`);
+ if((smarts.includes('Precaución')||smarts.includes('Malo'))&&!tiene('Cambio de disco e instalación de SO')&&!tiene('Clonación de disco'))rec.push('Se recomienda reemplazar el disco de almacenamiento de manera inmediata, ya que su estado SMART indica riesgo de falla, y realizar respaldo de la información.');
+ if((hay('Se recalienta')||hay('Se apaga solo')||hay('Equipo sucio / requiere mantenimiento')||est.includes('Sucio'))&&!tiene('Mantenimiento de hardware')&&!tiene('Mantenimiento general'))rec.push('Se recomienda realizar mantenimiento de hardware con limpieza interna y cambio de pasta térmica.');
+ if(hay('Equipo lento')&&!tiene('Mantenimiento de software')&&!tiene('Formateo e instalación de sistema operativo')&&!rec.some(r=>r.includes('memoria RAM')||r.includes('estado sólido')))rec.push('Se recomienda realizar mantenimiento de software periódicamente para evitar la acumulación de programas y archivos innecesarios.');
+ if(hay('Virus / publicidad')||tiene('Eliminación de virus'))rec.push('Se recomienda mantener el antivirus actualizado, no descargar programas de sitios no oficiales y no abrir archivos de remitentes desconocidos.');
+ if(hay('Olvidó la contraseña'))rec.push('Se recomienda guardar la contraseña en un lugar seguro para facilitar la recuperación.');
+ if(hay('Archivos borrados')||hay('Disco con sectores dañados'))rec.push('Se recomienda realizar copias de seguridad periódicas en un disco externo o en la nube para evitar la pérdida de información.');
+ if(basico&&(w11||w10))rec.push(`El procesador es de gama básica para ${so}, adecuado para tareas de oficina, estudio y navegación; no se recomienda para programas exigentes ni juegos.`);
+ if(tipo==='Portátil'){if(hay('Batería no carga')&&!tiene('Cambio de batería'))rec.push('Se recomienda el cambio de la batería, ya que no retiene la carga correctamente.');rec.push('Al ser un equipo portátil, se recomienda utilizarlo sobre superficies planas y ventiladas, no obstruir las rejillas de ventilación, cuidar el cargador y la batería, y realizar mantenimiento de hardware cada 6 a 12 meses.');}
+ if(tipo==='PC de escritorio')rec.push('Al ser un equipo de escritorio con componentes separados, se recomienda mantener ventilada la torre, revisar periódicamente monitor, teclado y mouse, utilizar regulador o UPS para protegerlo de variaciones de voltaje y realizar mantenimiento de hardware cada 6 a 12 meses.');
+ if(tipo==='Todo en uno')rec.push('Al ser un equipo todo en uno, la pantalla y los componentes van integrados, por lo que se recomienda no obstruir las rejillas de ventilación traseras, utilizar regulador o UPS y realizar mantenimiento de hardware cada 6 a 12 meses.');
+ if(tipo==='Servidor')rec.push('Al ser un servidor, se recomienda mantener copias de seguridad automáticas y verificadas, utilizar UPS, monitorear el estado de los discos y realizar mantenimiento programado fuera del horario laboral.');
+ if(modoImpresora)rec.push('Al ser una impresora, se recomienda utilizar papel en buen estado y sin humedad, no forzar las hojas atascadas, mantenerla libre de polvo, utilizar tinta o tóner de buena calidad y realizar mantenimiento cada 6 a 12 meses según el volumen de impresión.');
+ if(!rec.length&&(f.length||sel.length))rec.push('El equipo cumple con las especificaciones recomendadas para su uso. Se sugiere mantenimiento preventivo cada 6 a 12 meses y copias de seguridad periódicas.');
+ if(!(tipo.trim()&&f.length&&sel.length))rec=[];
  autoRec=ponerTexto('recomendaciones',rec.map(may).join(' '),autoRec);
 }
 function nuevoServicio(){
  if(!confirm('¿Limpiar todo para un nuevo servicio? Tu nombre y contacto se conservan.'))return;
- const nombre=val('nombreTecnico');
- const tel=val('telTecnico');
- document.querySelectorAll('input,textarea').forEach(c=>{
-   if(c.type==='checkbox')c.checked=false;
-   else c.value='';
- });
+ const nombre=val('nombreTecnico'),tel=val('telTecnico');
+ document.querySelectorAll('input,textarea').forEach(c=>{if(c.type==='checkbox')c.checked=false;else c.value='';});
  document.getElementById('nombreTecnico').value=nombre;
- const telInput=document.getElementById('telTecnico');
- telInput.value=tel;
- telInput.size=tel.trim()?tel.trim().length:18;
+ const ti=document.getElementById('telTecnico');ti.value=tel;ti.size=tel.trim()?tel.trim().length:18;
  document.getElementById('lblContacto').style.display=tel.trim()?'inline':'none';
- document.getElementById('rams').innerHTML='';
- document.getElementById('discos').innerHTML='';
- agregarRAM();agregarDisco();
- modoImpresora=false;
- tipoActual='';
+ document.getElementById('rams').innerHTML='';document.getElementById('discos').innerHTML='';
+ agregarRAM();agregarDisco();modoImpresora=false;tipoActual='';
  ['tipoSO','so','marcaCPU','cpu'].forEach(id=>document.getElementById(id).closest('label').style.display='');
  document.getElementById('bloqueImpresora').style.display='none';
- ['rams','discos'].forEach(id=>{
-   const cont=document.getElementById(id);
-   cont.style.display='';
-   cont.previousElementSibling.style.display='';
- });
- crearChecks('faltantes',faltantesPC,'chkFaltante');
- crearChecks('extras',extrasPC,'chkExtra');
- crearChecks('estadoFisico',estadoPC,'chkEstado');
- crearChecks('fallas',Object.keys(fallas),'chkFalla');
- crearChecks('soluciones',Object.keys(soluciones),'chkSolucion');
- autoDesc='';autoRec='';
- document.querySelectorAll('textarea').forEach(crecer);
- actualizar();
- window.scrollTo(0,0);
+ document.getElementById('seccionRAM').style.display='';document.getElementById('seccionDiscos').style.display='';
+ crearChecks('faltantes',faltantesPC,'chkFaltante');crearChecks('extras',extrasPC,'chkExtra');crearChecks('estadoFisico',estadoPC,'chkEstado');crearChecks('fallas',Object.keys(fallas),'chkFalla');crearChecks('soluciones',Object.keys(soluciones),'chkSolucion');
+ autoDesc='';autoRec='';document.querySelectorAll('textarea').forEach(crecer);actualizar();window.scrollTo(0,0);
 }
 async function generarPDF(){
  const serial=(val('serial').trim()||'Sin serial').replace(/[\\/:*?"<>|]/g,'');
  const cliente=(val('cliente').trim()||'Sin cliente').replace(/[\\/:*?"<>|]/g,'');
  const nombre=serial+' - '+cliente+'.pdf';
  document.querySelectorAll('textarea').forEach(crecer);
- const campos=[...document.querySelectorAll('input,textarea')];
- const placeholders=campos.map(c=>c.placeholder);
- campos.forEach(c=>c.placeholder='');
- const ocultos=[];
- document.querySelectorAll('#seccionComponentes label').forEach(lbl=>{
-   const chk=lbl.querySelector('input[type=checkbox]');
-   if(chk&&!chk.checked){ocultos.push(lbl);lbl.style.display='none';}
+ const original=document.getElementById('informe');
+ const clon=original.cloneNode(true);
+ clon.classList.add('pdf-clon');
+ clon.removeAttribute('id');
+ const camposOrig=[...original.querySelectorAll('input,textarea')];
+ const camposClon=[...clon.querySelectorAll('input,textarea')];
+ camposOrig.forEach((c,i)=>{
+  camposClon[i].value=c.value;
+  camposClon[i].checked=c.checked;
+  camposClon[i].placeholder='';
+  if(c.tagName==='TEXTAREA')camposClon[i].style.height=c.style.height;
  });
- document.body.classList.add('pdf');
- window.scrollTo(0,0);
- await new Promise(r=>setTimeout(r,500));
- const informe=document.getElementById('informe');
- const alto=informe.scrollHeight+40;
+ clon.querySelectorAll('#seccionComponentes label').forEach(lbl=>{
+  const chk=lbl.querySelector('input[type=checkbox]');
+  if(chk&&!chk.checked)lbl.style.display='none';
+ });
+ const contenedor=document.createElement('div');
+ contenedor.style.cssText='position:absolute;left:-9999px;top:0;width:740px;background:#fff;';
+ contenedor.appendChild(clon);
+ document.body.appendChild(contenedor);
+ await new Promise(r=>setTimeout(r,400));
+ const alto=clon.scrollHeight+40;
  try{
-   await html2pdf().set({
-     margin:[10,10,10,10],
-     filename:nombre,
-     image:{type:'jpeg',quality:0.98},
-     html2canvas:{scale:2,useCORS:true,scrollX:0,scrollY:0,
-       x:0,y:0,width:740,height:alto,
-       windowWidth:900,windowHeight:alto+200},
-     jsPDF:{unit:'mm',format:'letter',orientation:'portrait'},
-     pagebreak:{mode:['css','legacy'],avoid:['h2','.check','.bloque','.firma','.doble','.terminos']}
-   }).from(informe).save();
+  await html2pdf().set({
+   margin:[10,10,10,10],
+   filename:nombre,
+   image:{type:'jpeg',quality:0.98},
+   html2canvas:{scale:2,useCORS:true,scrollX:0,scrollY:0,x:0,y:0,width:740,height:alto,windowWidth:740,windowHeight:alto+200},
+   jsPDF:{unit:'mm',format:'letter',orientation:'portrait'},
+   pagebreak:{mode:['css','legacy'],avoid:['h2','.check','.bloque','.firma','.doble','.terminos']}
+  }).from(clon).save();
  }catch(e){
-   alert('No se pudo descargar el PDF. Verifica tu conexión a internet e inténtalo de nuevo.');
+  alert('No se pudo descargar el PDF. Verifica tu conexión a internet e inténtalo de nuevo.');
  }
- document.body.classList.remove('pdf');
- ocultos.forEach(lbl=>lbl.style.display='');
- campos.forEach((c,i)=>c.placeholder=placeholders[i]);
+ contenedor.remove();
 }
 agregarRAM();agregarDisco();actualizar();
 </script>
